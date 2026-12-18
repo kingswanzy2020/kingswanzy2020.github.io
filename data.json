@@ -887,24 +887,24 @@
    "commits": [
     [
      "18 Dec",
+     "Project tree: longer, thicker folder branches and bigger twigs; key builds before the 3D scene"
+    ],
+    [
+     "18 Dec",
+     "Project tree: show a clear message when the 3D view can't start"
+    ],
+    [
+     "18 Dec",
      "Project tree: Projects collection as thick folder branches, twigs sized by files; add a key"
     ],
     [
      "18 Dec",
      "Homepage: drop freelance from the search description"
-    ],
-    [
-     "18 Dec",
-     "Homepage: take freelancing out of the About section"
-    ],
-    [
-     "18 Dec",
-     "Homepage: drop the freelance role, status reads Open to roles, footer notes the tree's JavaScript"
     ]
    ],
    "figs": [
     [
-     "22",
+     "24",
      "commits"
     ],
     [
@@ -921,32 +921,32 @@
     "summary": "Passing on main",
     "runs": [
      [
+      "Deploy site to GitHub Pages #19",
+      "main",
+      "pass",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50357477230"
+     ],
+     [
+      "Deploy site to GitHub Pages #18",
+      "main",
+      "fail",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50357003923"
+     ],
+     [
+      "Deploy site to GitHub Pages #17",
+      "main",
+      "pass",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50356619155"
+     ],
+     [
       "Deploy site to GitHub Pages #16",
       "main",
       "pass",
       "18 Dec",
       "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50355399651"
-     ],
-     [
-      "Deploy site to GitHub Pages #15",
-      "main",
-      "pass",
-      "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354847269"
-     ],
-     [
-      "Deploy site to GitHub Pages #14",
-      "main",
-      "none",
-      "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354829283"
-     ],
-     [
-      "Deploy site to GitHub Pages #13",
-      "main",
-      "pass",
-      "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354271292"
      ]
     ],
     "note": ""
@@ -1260,5 +1260,5 @@
    }
   }
  ],
- "snapshot": "18 Dec 2026, 18:00 UTC, from git history and GitHub Actions"
+ "snapshot": "18 Dec 2026, 22:00 UTC, from git history and GitHub Actions"
 }
