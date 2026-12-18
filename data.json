@@ -869,7 +869,7 @@
     [
      "main",
      "merged",
-     "running"
+     "pass"
     ],
     [
      "add-fastapi-react-case-study",
@@ -887,24 +887,24 @@
    "commits": [
     [
      "18 Dec",
-     "Project tree: SRE builds as buds, roadmap links as vines"
+     "Project tree: Projects collection as thick folder branches, twigs sized by files; add a key"
     ],
     [
      "18 Dec",
-     "Remove a stray Python cache file from projects/"
+     "Homepage: drop freelance from the search description"
     ],
     [
      "18 Dec",
-     "Add the 3D project tree at /projects with an hourly data refresh"
+     "Homepage: take freelancing out of the About section"
     ],
     [
-     "11 Oct",
-     "Merge pull request #5 from kingswanzy2020/claude/gallant-ramanujan-fmi709"
+     "18 Dec",
+     "Homepage: drop the freelance role, status reads Open to roles, footer notes the tree's JavaScript"
     ]
    ],
    "figs": [
     [
-     "16",
+     "22",
      "commits"
     ],
     [
@@ -917,36 +917,36 @@
     ]
    ],
    "ci": {
-    "state": "running",
-    "summary": "Running on main",
+    "state": "pass",
+    "summary": "Passing on main",
     "runs": [
      [
-      "Deploy site to GitHub Pages #10",
-      "main",
-      "running",
-      "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50352075376"
-     ],
-     [
-      "Deploy site to GitHub Pages #9",
+      "Deploy site to GitHub Pages #16",
       "main",
       "pass",
       "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50351447750"
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50355399651"
      ],
      [
-      "Deploy site to GitHub Pages #8",
+      "Deploy site to GitHub Pages #15",
+      "main",
+      "pass",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354847269"
+     ],
+     [
+      "Deploy site to GitHub Pages #14",
       "main",
       "none",
       "18 Dec",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50351432892"
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354829283"
      ],
      [
-      "Deploy site to GitHub Pages #7",
+      "Deploy site to GitHub Pages #13",
       "main",
       "pass",
-      "11 Oct",
-      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/38120263624"
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50354271292"
      ]
     ],
     "note": ""
@@ -962,45 +962,185 @@
    "sub": "33 projects · 8 folders",
    "dates": "Feb to Oct 2026",
    "lead": "Your main portfolio repo: 33 write-ups across AWS, Kubernetes, CI/CD, AI DevOps, infrastructure as code, observability and networking.",
-   "folders": [
-    [
-     "aws",
-     9
-    ],
-    [
-     "kubernetes",
-     8
-    ],
-    [
-     "ai-devops",
-     5
-    ],
-    [
-     "ci-cd",
-     5
-    ],
-    [
-     "infrastructure-as-code",
-     2
-    ],
-    [
-     "observability",
-     2
-    ],
-    [
-     "networking",
-     1
-    ],
-    [
-     "drafts",
-     1
-    ]
-   ],
    "links": [
     [
      "Repo",
      "https://github.com/kingswanzy2020/Projects"
     ]
+   ],
+   "folders": [
+    {
+     "name": "aws",
+     "projects": [
+      [
+       "serverless-lead-capture",
+       39
+      ],
+      [
+       "cross-account-ecr-deployment",
+       23
+      ],
+      [
+       "iam-cloud-security",
+       14
+      ],
+      [
+       "three-tier-web-architecture",
+       12
+      ],
+      [
+       "iam-boundary-proof",
+       10
+      ],
+      [
+       "docker-elastic-beanstalk",
+       9
+      ],
+      [
+       "s3-static-website",
+       6
+      ],
+      [
+       "aurora-database-ec2",
+       4
+      ],
+      [
+       "aurora-web-app",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "kubernetes",
+     "projects": [
+      [
+       "fastapi-react-project",
+       97
+      ],
+      [
+       "production-app-eks",
+       20
+      ],
+      [
+       "gitops-5g-core",
+       12
+      ],
+      [
+       "devops-pipeline",
+       10
+      ],
+      [
+       "launch-kubernetes-cluster",
+       7
+      ],
+      [
+       "kubernetes-deployment",
+       6
+      ],
+      [
+       "gitops-argocd-pipeline",
+       5
+      ],
+      [
+       "helm-cicd-monitoring",
+       5
+      ]
+     ]
+    },
+    {
+     "name": "ai-devops",
+     "projects": [
+      [
+       "rag-api-kubernetes",
+       31
+      ],
+      [
+       "rag-api-docker",
+       19
+      ],
+      [
+       "rag-api-fastapi",
+       13
+      ],
+      [
+       "ai-log-analysis-incident-response",
+       7
+      ],
+      [
+       "ai-security-scanner",
+       3
+      ]
+     ]
+    },
+    {
+     "name": "ci-cd",
+     "projects": [
+      [
+       "aws-devops-cicd-challenge",
+       98
+      ],
+      [
+       "github-actions-ai-workflow",
+       14
+      ],
+      [
+       "github-actions-automated-testing",
+       13
+      ],
+      [
+       "ai-pr-review-gemini",
+       4
+      ],
+      [
+       "jenkins-sonarqube-pipeline",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "infrastructure-as-code",
+     "projects": [
+      [
+       "enterprise-terraform-gitops",
+       4
+      ],
+      [
+       "terraform-s3-buckets",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "observability",
+     "projects": [
+      [
+       "delivery-scoreboard",
+       9
+      ],
+      [
+       "grafana-mcp-dashboards",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "drafts",
+     "projects": [
+      [
+       "quicksight-data-visualization",
+       3
+      ]
+     ]
+    },
+    {
+     "name": "networking",
+     "projects": [
+      [
+       "nginx-traffic-gateway",
+       9
+      ]
+     ]
+    }
    ],
    "branches": [
     [
@@ -1120,5 +1260,5 @@
    }
   }
  ],
- "snapshot": "18 Dec 2026, 17:42 UTC, from git history and GitHub Actions"
+ "snapshot": "18 Dec 2026, 18:00 UTC, from git history and GitHub Actions"
 }
