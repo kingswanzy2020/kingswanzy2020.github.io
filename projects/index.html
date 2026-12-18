@@ -90,6 +90,12 @@ ul.l li em{font-style:normal;color:var(--mute);font-size:12px;flex:none;width:76
 <aside id="panel" aria-live="polite"></aside>
 
 
+<script>
+(function(){function show(m){var l=document.getElementById('loading');if(!l||l.dataset.err)return;l.dataset.err=1;l.style.opacity=1;l.style.display='grid';
+ l.innerHTML='<div style="max-width:520px;text-align:center;padding:20px">The 3D tree could not start in this browser. It needs WebGL, which may be turned off here.<small style="display:block;margin-top:10px;font:13px Nunito,sans-serif;color:#9aa4b8"></small></div>';l.querySelector('small').textContent=m}
+ addEventListener('error',function(e){show(String(e.message||e.error||'Script error'))});
+ addEventListener('unhandledrejection',function(e){show(String(e.reason&&e.reason.message||e.reason))});})();
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
