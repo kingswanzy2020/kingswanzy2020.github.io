@@ -1,0 +1,916 @@
+{
+ "title": "Ahmed Tetteh's project tree",
+ "statuses": {
+  "progress": {
+   "label": "In progress",
+   "c": "#ffb347"
+  },
+  "built": {
+   "label": "Built",
+   "c": "#7ee081"
+  },
+  "hold": {
+   "label": "On hold",
+   "c": "#8fa8ff"
+  },
+  "planned": {
+   "label": "Up next",
+   "c": "#ff7aa8"
+  }
+ },
+ "cistates": {
+  "pass": {
+   "label": "CI passing",
+   "c": "#3dff7a"
+  },
+  "fail": {
+   "label": "CI failing",
+   "c": "#ff3b3b"
+  },
+  "running": {
+   "label": "CI running",
+   "c": "#ffb347"
+  },
+  "none": {
+   "label": "No CI",
+   "c": "#8a93a6"
+  },
+  "unknown": {
+   "label": "CI not read",
+   "c": "#8a93a6"
+  }
+ },
+ "projects": [
+  {
+   "id": "sre",
+   "name": "SRE roadmap",
+   "short": "SR",
+   "repo": "decision-driven-devops",
+   "color": "#ff5c8a",
+   "status": "planned",
+   "sub": "17 projects · up next",
+   "dates": "Set up 6 to 7 Oct 2026",
+   "lead": "Your decision-driven roadmap of 17 DevOps and SRE projects in three tracks. The starter files, ADR templates, break-it plans and the shared trading-platform landscape are on GitHub. None of the 17 builds is pushed yet.",
+   "short_path": "Short on time for an SRE role, the roadmap suggests 04, 09, 12, 14, 16, 17.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/decision-driven-devops"
+    ],
+    [
+     "Project map",
+     "https://github.com/kingswanzy2020/decision-driven-devops/blob/main/PROJECT-MAP.md"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged"
+    ],
+    [
+     "claude/vibrant-dijkstra-e74ixz",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "6 Oct",
+     "Merge pull request #4 from kingswanzy2020/claude/vibrant-dijkstra-e74ixz"
+    ],
+    [
+     "6 Oct",
+     "Add SRE projects 09-17, shared landscape and project map"
+    ],
+    [
+     "6 Oct",
+     "Merge pull request #3 from kingswanzy2020/claude/vibrant-dijkstra-e74ixz"
+    ],
+    [
+     "6 Oct",
+     "Rename README title to decision-driven-devops"
+    ]
+   ],
+   "figs": [
+    [
+     "17",
+     "projects"
+    ],
+    [
+     "3",
+     "tracks"
+    ],
+    [
+     "9",
+     "commits"
+    ]
+   ],
+   "ci": {
+    "state": "none",
+    "summary": "No pipeline yet",
+    "runs": [],
+    "note": "Each build will add its own pipeline as you go."
+   },
+   "tracks": [
+    {
+     "name": "Track A: build and run one system well",
+     "items": [
+      {
+       "n": "01 Multi-env IaC and drift detection",
+       "state": "bud"
+      },
+      {
+       "n": "02 Fast and safe CI/CD",
+       "state": "bud"
+      },
+      {
+       "n": "03 Zero-downtime deploys",
+       "state": "bud"
+      },
+      {
+       "n": "04 Observability and SLOs",
+       "state": "bud"
+      },
+      {
+       "n": "05 Secrets and rotation",
+       "state": "bud"
+      },
+      {
+       "n": "06 Backup and disaster recovery",
+       "state": "bud"
+      },
+      {
+       "n": "07 Cost-aware autoscaling",
+       "state": "bud"
+      },
+      {
+       "n": "08 Internal developer platform",
+       "state": "bud"
+      }
+     ]
+    },
+    {
+     "name": "Track B: the systems underneath",
+     "items": [
+      {
+       "n": "09 Reliable Kafka streaming",
+       "state": "bud"
+      },
+      {
+       "n": "10 Linux performance and tail latency",
+       "state": "bud"
+      },
+      {
+       "n": "11 Ansible for a hybrid fleet",
+       "state": "bud"
+      }
+     ]
+    },
+    {
+     "name": "Track C: reliability operations",
+     "items": [
+      {
+       "n": "12 Incident response",
+       "state": "bud"
+      },
+      {
+       "n": "13 Toil automation",
+       "state": "bud"
+      },
+      {
+       "n": "14 Alert triage pipeline",
+       "state": "bud"
+      },
+      {
+       "n": "15 Monitoring coverage audit",
+       "state": "bud"
+      },
+      {
+       "n": "16 Reliability reporting",
+       "state": "bud"
+      },
+      {
+       "n": "17 Reliability governance",
+       "state": "bud"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ticketdrop",
+   "name": "TicketDrop",
+   "short": "TD",
+   "repo": "ticketdrop",
+   "color": "#ff9f1c",
+   "status": "progress",
+   "sub": "Phase 6 in progress",
+   "dates": "Oct 2026 to now",
+   "lead": "Nine Go services selling tickets that must never oversell, lose an order or charge twice. Phases 1 to 5 are written up in the journal. Phase 6, the release flow and EKS, is in progress.",
+   "phases": [
+    [
+     "1",
+     "Services, local",
+     "done"
+    ],
+    [
+     "2",
+     "Kubernetes on Docker Desktop",
+     "done"
+    ],
+    [
+     "3",
+     "CI",
+     "done"
+    ],
+    [
+     "4",
+     "AWS with Terraform",
+     "done"
+    ],
+    [
+     "5",
+     "GitOps platform",
+     "done"
+    ],
+    [
+     "6",
+     "Release flow and EKS",
+     "now"
+    ]
+   ],
+   "proof": "400 concurrent hold requests for 100 tickets gave exactly 100 holds.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/ticketdrop"
+    ],
+    [
+     "GitOps repo",
+     "https://github.com/kingswanzy2020/ticketdrop-gitops"
+    ],
+    [
+     "Decisions",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/DECISIONS.md"
+    ],
+    [
+     "Proof",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/PROOF.md"
+    ],
+    [
+     "Journal",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/JOURNAL.md"
+    ],
+    [
+     "Troubleshooting",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/TROUBLESHOOTING.md"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged",
+     "pass"
+    ],
+    [
+     "gitops: phase-6-eks-values",
+     "merged"
+    ],
+    [
+     "phase-6-bump-test",
+     "merged"
+    ],
+    [
+     "phase-6-release-flow-note",
+     "merged"
+    ],
+    [
+     "phase-6-release-workflow",
+     "merged"
+    ],
+    [
+     "phase-6-step-1-evidence",
+     "merged"
+    ],
+    [
+     "phase-6-step-2-evidence",
+     "merged"
+    ],
+    [
+     "phase-6-tag-bump",
+     "merged"
+    ],
+    [
+     "phase-6-workbook",
+     "merged"
+    ],
+    [
+     "workbook-runbook-links",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "17 Dec",
+     "Merge pull request #50 from kingswanzy2020/phase-6-step-4-evidence"
+    ],
+    [
+     "17 Dec",
+     "Phase 6 step 4: evidence, two troubleshooting entries and guide fixes"
+    ],
+    [
+     "17 Dec",
+     "Gitops: Merge pull request #17 from kingswanzy2020/phase-6-web-gateway-eks"
+    ],
+    [
+     "17 Dec",
+     "Gitops: Phase 6 step 4: web's route on shop.kahmedt.com, gateway private on EKS"
+    ]
+   ],
+   "figs": [
+    [
+     "181",
+     "commits"
+    ],
+    [
+     "61",
+     "PRs merged"
+    ],
+    [
+     "9",
+     "services"
+    ]
+   ],
+   "ci": {
+    "state": "pass",
+    "summary": "Passing on main",
+    "runs": [
+     [
+      "release #12",
+      "main",
+      "pass",
+      "17 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50116212546"
+     ],
+     [
+      "ci #104",
+      "main",
+      "pass",
+      "17 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50116211670"
+     ],
+     [
+      "ci #103",
+      "phase-6-step-4-evidence",
+      "pass",
+      "17 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50115846662"
+     ],
+     [
+      "gitops ci #36",
+      "main",
+      "pass",
+      "17 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50059114006"
+     ],
+     [
+      "ci #96",
+      "workbook-runbook-links",
+      "fail",
+      "11 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/48725887757"
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI + React",
+   "short": "FR",
+   "repo": "sample-fastapi-react",
+   "color": "#9b5de5",
+   "status": "built",
+   "sub": "Finished Oct 2026",
+   "dates": "Aug to Oct 2026",
+   "lead": "A docker-compose-only FastAPI, React and Postgres template taken to production in 8 stages: Docker, Terraform on AWS, Ansible, EKS with Helm, GitHub Actions and Secrets Manager, with failure drills written up.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/sample-fastapi-react"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/kubernetes/fastapi-react-project"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged",
+     "pass"
+    ],
+    [
+     "chore/readiness-smoke-test",
+     "merged"
+    ],
+    [
+     "ci/github-actions",
+     "merged"
+    ],
+    [
+     "feature/small-change",
+     "merged"
+    ],
+    [
+     "fix/oidc-immutable-subject",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "4 Oct",
+     "Link the README to the portfolio write-up"
+    ],
+    [
+     "4 Oct",
+     "fix the backend code"
+    ],
+    [
+     "4 Oct",
+     "feat: small change (#3)"
+    ],
+    [
+     "4 Oct",
+     "Fix the CI roles' OIDC subject and open the metrics-server port on EKS (#2)"
+    ]
+   ],
+   "figs": [
+    [
+     "34",
+     "commits"
+    ],
+    [
+     "3",
+     "PRs merged"
+    ],
+    [
+     "0",
+     "branches open"
+    ]
+   ],
+   "ci": {
+    "state": "pass",
+    "summary": "Passing on main",
+    "runs": [
+     [
+      "CD #8",
+      "main",
+      "pass",
+      "4 Oct",
+      "https://github.com/kingswanzy2020/sample-fastapi-react/actions/runs/37237719843"
+     ],
+     [
+      "CD #7",
+      "main",
+      "pass",
+      "4 Oct",
+      "https://github.com/kingswanzy2020/sample-fastapi-react/actions/runs/37224843916"
+     ],
+     [
+      "CD #6",
+      "main",
+      "fail",
+      "4 Oct",
+      "https://github.com/kingswanzy2020/sample-fastapi-react/actions/runs/37220047663"
+     ],
+     [
+      "CI #8",
+      "feature/small-change",
+      "fail",
+      "4 Oct",
+      "https://github.com/kingswanzy2020/sample-fastapi-react/actions/runs/37219335513"
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "aisre",
+   "name": "AI incident pipeline",
+   "short": "AI",
+   "repo": "autonomous-sre",
+   "color": "#00bbf9",
+   "status": "built",
+   "sub": "SRE · built",
+   "dates": "May to Sep 2026",
+   "lead": "Fluent Bit ships Kubernetes error logs to a FastAPI service, a local Ollama model explains the failure, Redis caches the diagnosis, and it opens a GitHub issue and posts to Slack.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/autonomous-sre"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/ai-devops/ai-log-analysis-incident-response"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "3 Sep",
+     "Add a README and .gitignore"
+    ],
+    [
+     "17 May",
+     "Add the autonomous-sre project files"
+    ]
+   ],
+   "figs": [
+    [
+     "5",
+     "parts"
+    ],
+    [
+     "1",
+     "branch"
+    ],
+    [
+     "2",
+     "commits"
+    ]
+   ],
+   "ci": {
+    "state": "none",
+    "summary": "No pipeline",
+    "runs": [],
+    "note": ""
+   }
+  },
+  {
+   "id": "5g",
+   "name": "5G core lab",
+   "short": "5G",
+   "repo": "telco-platform-gitops",
+   "color": "#2ec4b6",
+   "status": "hold",
+   "sub": "On hold for TicketDrop",
+   "dates": "Sep to Dec 2026",
+   "lead": "Open5GS 5G core on Kubernetes, synced by Argo CD. Two slices (eMBB and URLLC) with UERANSIM, per-slice probes, a Grafana dashboard and a load test were merged on 11 Dec. Paused while TicketDrop comes first.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/telco-platform-gitops"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/kubernetes/gitops-5g-core"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged"
+    ],
+    [
+     "feature/network-slicing-observability",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "11 Dec",
+     "Merge pull request #1 from kingswanzy2020/feature/network-slicing-observability"
+    ],
+    [
+     "11 Dec",
+     "Add UERANSIM on two slices, per-slice probes, Grafana dashboard and load test"
+    ],
+    [
+     "16 Sep",
+     "Add README with repo layout, sync order, and write-up link"
+    ],
+    [
+     "16 Sep",
+     "Scrape Open5GS operator's own reconcile metrics"
+    ]
+   ],
+   "figs": [
+    [
+     "12",
+     "commits"
+    ],
+    [
+     "1",
+     "PR merged"
+    ],
+    [
+     "2",
+     "slices"
+    ]
+   ],
+   "ci": {
+    "state": "none",
+    "summary": "No pipeline",
+    "runs": [],
+    "note": "Argo CD syncs this repo; there is no GitHub Actions workflow."
+   },
+   "tracks": [
+    {
+     "name": "Planned extensions",
+     "items": [
+      {
+       "n": "Network slicing with simulated UEs and per-slice monitoring",
+       "state": "started",
+       "commits": 1,
+       "last": "11 Dec"
+      },
+      {
+       "n": "Further extensions, not named yet",
+       "state": "bud"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Portfolio site",
+   "short": "PS",
+   "repo": "kingswanzy2020.github.io",
+   "color": "#a7e34b",
+   "status": "built",
+   "sub": "Live",
+   "dates": "Sep to Oct 2026",
+   "lead": "Your case-study site on GitHub Pages, with a page per project. This tree could live beside it later.",
+   "links": [
+    [
+     "Live site",
+     "https://kingswanzy2020.github.io/"
+    ],
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/kingswanzy2020.github.io"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged",
+     "pass"
+    ],
+    [
+     "add-fastapi-react-case-study",
+     "merged"
+    ],
+    [
+     "add-three-case-studies",
+     "merged"
+    ],
+    [
+     "claude/gallant-ramanujan-fmi709",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "18 Dec",
+     "Remove a stray Python cache file from projects/"
+    ],
+    [
+     "18 Dec",
+     "Add the 3D project tree at /projects with an hourly data refresh"
+    ],
+    [
+     "11 Oct",
+     "Merge pull request #5 from kingswanzy2020/claude/gallant-ramanujan-fmi709"
+    ],
+    [
+     "11 Oct",
+     "Add Software Developer role at Luxstek to experience"
+    ]
+   ],
+   "figs": [
+    [
+     "15",
+     "commits"
+    ],
+    [
+     "5",
+     "PRs merged"
+    ],
+    [
+     "0",
+     "branches open"
+    ]
+   ],
+   "ci": {
+    "state": "pass",
+    "summary": "Passing on main",
+    "runs": [
+     [
+      "Deploy site to GitHub Pages #9",
+      "main",
+      "pass",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50351447750"
+     ],
+     [
+      "Deploy site to GitHub Pages #8",
+      "main",
+      "none",
+      "18 Dec",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/50351432892"
+     ],
+     [
+      "Deploy site to GitHub Pages #7",
+      "main",
+      "pass",
+      "11 Oct",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/38120263624"
+     ],
+     [
+      "Deploy site to GitHub Pages #6",
+      "main",
+      "pass",
+      "6 Oct",
+      "https://github.com/kingswanzy2020/kingswanzy2020.github.io/actions/runs/37506153716"
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "collection",
+   "name": "Projects collection",
+   "short": "PC",
+   "repo": "Projects",
+   "color": "#ffd166",
+   "status": "built",
+   "sub": "33 projects · 8 folders",
+   "dates": "Feb to Oct 2026",
+   "lead": "Your main portfolio repo: 33 write-ups across AWS, Kubernetes, CI/CD, AI DevOps, infrastructure as code, observability and networking.",
+   "folders": [
+    [
+     "aws",
+     9
+    ],
+    [
+     "kubernetes",
+     8
+    ],
+    [
+     "ai-devops",
+     5
+    ],
+    [
+     "ci-cd",
+     5
+    ],
+    [
+     "infrastructure-as-code",
+     2
+    ],
+    [
+     "observability",
+     2
+    ],
+    [
+     "networking",
+     1
+    ],
+    [
+     "drafts",
+     1
+    ]
+   ],
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/Projects"
+    ]
+   ],
+   "branches": [
+    [
+     "main",
+     "merged"
+    ]
+   ],
+   "commits": [
+    [
+     "4 Oct",
+     "Add the remaining FastAPI + React screenshots, redacted"
+    ],
+    [
+     "4 Oct",
+     "Feature the FastAPI + React project, demote the ArgoCD pipeline"
+    ],
+    [
+     "4 Oct",
+     "Add FastAPI + React template-to-production project"
+    ],
+    [
+     "16 Sep",
+     "Correct the network-function count explanation in the 5G core write-up"
+    ]
+   ],
+   "figs": [
+    [
+     "33",
+     "projects"
+    ],
+    [
+     "8",
+     "folders"
+    ],
+    [
+     "44",
+     "commits"
+    ]
+   ],
+   "ci": {
+    "state": "none",
+    "summary": "No pipeline",
+    "runs": [],
+    "note": "A write-up repo with no workflows."
+   }
+  }
+ ],
+ "bushes": [
+  {
+   "id": "scoreboard",
+   "name": "Delivery scoreboard",
+   "repo": "delivery-scoreboard",
+   "color": "#f78fb3",
+   "note": "Delivery metrics from git history, with an after-action review. 8 commits.",
+   "ci": {
+    "state": "none"
+   }
+  },
+  {
+   "id": "iam",
+   "name": "IAM boundary proof",
+   "repo": "iam-boundary-proof",
+   "color": "#70d6ff",
+   "note": "Permissions boundary as a role ceiling, checked before and after. 8 commits.",
+   "ci": {
+    "state": "none"
+   }
+  },
+  {
+   "id": "tfgitops",
+   "name": "Terraform GitOps",
+   "repo": "terraform-gitops",
+   "color": "#c3f584",
+   "note": "Terraform modules with OIDC, checkov and tflint in CI. 17 commits.",
+   "ci": {
+    "state": "fail"
+   }
+  },
+  {
+   "id": "ansible",
+   "name": "Ansible onboarding",
+   "repo": "Ansible-onboarding",
+   "color": "#ffc6ff",
+   "note": "Team-ready Ansible workstation setup. 2 commits.",
+   "ci": {
+    "state": "none"
+   }
+  },
+  {
+   "id": "scanner",
+   "name": "AI security scanner",
+   "repo": "security-scanner",
+   "color": "#ffadad",
+   "note": "AI-assisted security scanner. 2 commits.",
+   "ci": {
+    "state": "none"
+   }
+  },
+  {
+   "id": "pipeline",
+   "name": "DevOps pipeline app",
+   "repo": "devops-pipeline-app",
+   "color": "#bdb2ff",
+   "note": "Jenkins CI pipeline with Docker and Terraform. 4 commits.",
+   "ci": {
+    "state": "none"
+   }
+  },
+  {
+   "id": "eks",
+   "name": "Production app on EKS",
+   "repo": "production-app-eks",
+   "color": "#9bf6ff",
+   "note": "EKS cluster config, IAM policies and a three-tier Helm chart. 1 commit.",
+   "ci": {
+    "state": "none"
+   }
+  }
+ ],
+ "snapshot": "18 Dec 2026, 17:38 UTC, from git history and GitHub Actions"
+}
