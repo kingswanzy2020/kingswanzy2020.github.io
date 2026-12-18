@@ -13,13 +13,13 @@ GROUP_SHORT = {"k8s": "Kubernetes", "cicd": "CI/CD", "iac": "IaC", "aws": "AWS",
 
 # The five hand-built case studies that predate the generator.
 LEGACY = {
-    "eks": dict(group="k8s", title="Production application on Amazon EKS", status="Decommissioned",
+    "eks": dict(group="k8s", title="Production application on Amazon EKS", status="Torn down to save cost",
                 desc="A three-tier app on a two-node cluster &mdash; DNS, TLS, storage and autoscaling all provisioned by controllers, not by hand."),
-    "argocd-pipeline": dict(group="k8s", title="GitOps deployment pipeline with ArgoCD", status="Decommissioned",
+    "argocd-pipeline": dict(group="k8s", title="GitOps deployment pipeline with ArgoCD", status="Torn down to save cost",
                 desc="A cluster that reverts manual changes within seconds &mdash; Git is the only way anything gets in."),
-    "fastapi-react": dict(group="k8s", title="A FastAPI + React template, from compose to Kubernetes", status="Decommissioned",
+    "fastapi-react": dict(group="k8s", title="A FastAPI + React template, from compose to Kubernetes", status="Torn down to save cost",
                 desc="Terraform, Ansible, one Helm chart and a pipeline around an existing app &mdash; then a broken release shipped on purpose, which never took traffic."),
-    "terraform-gitops": dict(group="iac", title="Terraform GitOps pipeline on AWS", status="Decommissioned",
+    "terraform-gitops": dict(group="iac", title="Terraform GitOps pipeline on AWS", status="Torn down to save cost",
                 desc="A five-module AWS stack where every change is a plan on PR, applied only on merge, authenticated via OIDC."),
     "delivery-scoreboard": dict(group="obs", title="DORA delivery scoreboard with DuckDB", status="Local script",
                 desc="Four metrics computed in SQL; a fifth withheld until an AI classifier's labels pass an 18/20 accuracy gate."),
@@ -188,7 +188,16 @@ def landing(cat, ordered):
             {pills(e['tags'])}
           </div>
         </li>""")
-    feat = []
+    feat = [f"""        <li class="item has-thumb">
+          <div class="thumb" aria-hidden="true" style="background:var(--accent-soft)"><span style="display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)">TD</span></div>
+          <div>
+            <p class="eyebrow-s">Kubernetes &middot; In progress</p>
+            <h3><a href="https://github.com/kingswanzy2020/ticketdrop">TicketDrop, a ticketing platform that must never oversell<span class="arr" aria-hidden="true">&#8599;</span></a></h3>
+            <p>Nine Go services that sell tickets without overselling, losing an order or charging twice. Phases 1 to 5 are done, and phase 6, the release flow on EKS, is in progress.</p>
+            <p class="proof">400 concurrent hold requests for 100 tickets gave exactly 100 holds</p>
+            {pills(["Go", "Kubernetes", "Terraform", "Argo CD", "AWS EKS"])}
+          </div>
+        </li>"""]
     for slug, thumb in FEATURED:
         c = cat[slug]
         feat.append(f"""        <li class="item has-thumb">
@@ -275,7 +284,7 @@ def landing(cat, ordered):
 
     <section id="about" class="about" aria-label="About">
       <h2 class="sec-h only-mobile">About</h2>
-      <p>&#128075; Hi, I'm Ahmed &mdash; a DevOps and platform engineer based in Daejeon, South Korea. Right now I'm freelancing, taking on <strong>SRE, platform and DevOps-AI</strong> work: Kubernetes clusters, GitOps and Terraform pipelines on AWS, observability, and tooling that lets an LLM help during an incident without being trusted blindly.</p>
+      <p>&#128075; Hi, I'm Ahmed &mdash; a DevOps and platform engineer based in Daejeon, South Korea. Here's one result I measured: in my <a href="gitops-5g-core/">GitOps 5G core lab</a>, a new network slice went from a two-line Git commit to synced in about two minutes. Right now I'm freelancing, taking on <strong>SRE, platform and DevOps-AI</strong> work: Kubernetes clusters, GitOps and Terraform pipelines on AWS, observability, and tooling that lets an LLM help during an incident without being trusted blindly.</p>
       <p>I came to this through networks. My first engineering job was keeping production network infrastructure up for enterprise clients in Ghana &mdash; releases, on-call and root-cause analysis, before I knew to call it SRE. After that I spent a year as a software developer at Luxstek, building client apps in a small team, which is where I learned to live in a shared codebase. Then I moved to Korea for an MSc in telecommunications and spent two years as a research assistant in a radar-sensing lab, where debugging RF hardware one layer at a time turned out to be excellent practice for debugging distributed systems.</p>
       <p>I'm a <a href="{CERTS[0]['url']}">Certified Kubernetes Administrator</a> and an <a href="{CERTS[1]['url']}">AWS Solutions Architect &ndash; Associate</a>. Every project on this page is written up the same way: what I built, what I <em>measured</em>, what I only <em>observed</em>, what holds only <em>by design</em> &mdash; and what broke. I'd rather show you the 403s than pretend they didn't happen.</p>
       <p>I'm open to freelance engagements and full-time roles, remote or with relocation.</p>

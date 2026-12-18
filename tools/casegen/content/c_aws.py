@@ -95,7 +95,7 @@ dict(
 # ======================================================================
 dict(
     slug="serverless-lead-capture",
-    card=dict(group="aws", eyebrow="AWS / Serverless", color="c-aws", status="Decommissioned",
+    card=dict(group="aws", eyebrow="AWS / Serverless", color="c-aws", status="Torn down to save cost",
               title="Serverless lead capture at a real domain",
               desc="S3, CloudFront and ACM in front; API Gateway, Lambda, SES and DynamoDB behind &mdash; no servers, run at kahmedt.com."),
     title_tag="Serverless Lead Capture",

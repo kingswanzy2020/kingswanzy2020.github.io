@@ -263,7 +263,7 @@ dict(
 # ======================================================================
 dict(
     slug="iam-permissions-boundary",
-    card=dict(group="aws", eyebrow="AWS / Security", color="c-aws", status="Decommissioned",
+    card=dict(group="aws", eyebrow="AWS / Security", color="c-aws", status="Torn down after testing",
               title="An IAM permissions boundary as a role ceiling",
               desc="The same widened policy, simulated before and after: CreatePolicyVersion goes from allowed to denied by the boundary. 8/8 predictions held."),
     title_tag="IAM Permissions Boundary",
