@@ -1,0 +1,59 @@
+# Refreshes the data behind /projects (the 3D project tree) once an hour.
+# It reads only public repos and writes data.json to the project-tree-data
+# branch, which the page loads. It never pushes to main and never redeploys the site.
+name: Refresh project tree data
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-tree-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the current data
+        run: |
+          if git fetch --depth=1 origin project-tree-data; then
+            git show FETCH_HEAD:data.json > "$RUNNER_TEMP/old.json"
+          else
+            cp projects/data.json "$RUNNER_TEMP/old.json"
+          fi
+
+      - name: Read GitHub and build data.json
+        id: build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 projects/refresh.py projects/tree-config.json "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/new.json"
+
+      - name: Publish data.json if it changed
+        if: steps.build.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          work="$RUNNER_TEMP/data-branch"
+          if git fetch --depth=1 origin project-tree-data 2>/dev/null; then
+            git worktree add "$work" FETCH_HEAD
+          else
+            git worktree add --detach "$work"
+            git -C "$work" checkout --orphan project-tree-data
+            git -C "$work" rm -rfq .
+          fi
+          cp "$RUNNER_TEMP/new.json" "$work/data.json"
+          git -C "$work" add data.json
+          if git -C "$work" diff --cached --quiet; then
+            echo "No change to publish."
+          else
+            git -C "$work" commit -q -m "Refresh project tree data"
+            git -C "$work" push origin HEAD:refs/heads/project-tree-data
+          fi

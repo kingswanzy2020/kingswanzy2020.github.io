@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Tetteh's project tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f1ea;--mute:#b9c2d6;--panel:rgba(14,20,38,.92);--line:rgba(255,255,255,.12);--sky:#0b1330}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block}
+h1,h2,h3,.pill b,button{font-family:Fredoka,Nunito,system-ui,sans-serif}
+a{color:#ffd166}
+button{font:600 15px Fredoka,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.16)}
+button:focus-visible,.pill:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#top{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:12px;align-items:flex-start;pointer-events:none;z-index:3}
+#title{pointer-events:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 16px;max-width:440px;backdrop-filter:blur(8px)}
+#title h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.05}
+#title p{margin:6px 0 0;color:var(--mute);font-size:14px}
+#cilegend{display:none;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px;color:var(--mute)}#cilegend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:0 0 8px var(--c)}body.ci #cilegend{display:flex}
+#legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:13px;color:var(--mute)}
+#legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c);box-shadow:0 0 8px var(--c)}
+#rail{position:fixed;left:16px;bottom:16px;right:16px;display:flex;gap:8px;overflow-x:auto;z-index:3;padding-bottom:4px;scrollbar-width:none}
+#rail button{flex:none;display:flex;align-items:center;gap:8px;background:var(--panel);backdrop-filter:blur(8px)}
+#rail i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+#civ{pointer-events:auto;background:var(--panel);display:flex;align-items:center;gap:8px}#civ[aria-pressed=true]{border-color:#3dff7a;box-shadow:0 0 14px rgba(61,255,122,.35)}
+.cirow{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.cirow a{margin-left:auto;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--s);box-shadow:0 0 8px var(--s)}
+#back{position:fixed;right:16px;top:14px;z-index:4;display:none;background:var(--panel)}
+.pill{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(14,18,30,.86);border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap;transition:transform .15s}
+.pill:hover{transform:scale(1.07)}
+.pill .bd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px Fredoka,sans-serif;color:#10131c;background:var(--c)}
+.pill b{display:block;font-size:14px;line-height:1.1;font-weight:600}
+.pill small{display:block;font-size:12px;color:#c9d0de;line-height:1.2}
+.pill.big .bd{width:38px;height:38px;font-size:14px}
+.pill.big b{font-size:16px}
+.pill.sm{padding:2px 10px 2px 3px}.pill.sm .bd{width:20px;height:20px;font-size:10px}.pill.sm b{font-size:12px}
+.bl{font:600 11px Nunito,sans-serif;padding:2px 8px;border-radius:999px;background:rgba(10,14,24,.82);border:1px solid var(--c);color:#e8ecf4;white-space:nowrap;pointer-events:none}
+#panel{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);backdrop-filter:blur(10px);z-index:5;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:20px 20px 90px}
+#panel.open{transform:none}
+#panel .x{position:sticky;top:0;float:right;min-width:44px;padding:0}
+#panel h2{font-size:30px;line-height:1.05;margin:4px 0 6px;color:var(--c)}
+#panel h3{font-size:16px;margin:22px 0 8px;color:#fff}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--s);box-shadow:0 0 8px var(--s)}
+.lead{color:#dfe4ee;margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.figs div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px}
+.figs b{display:block;font:600 24px Fredoka,sans-serif;color:var(--c)}
+.figs span{font-size:12px;color:var(--mute)}
+ul.l{list-style:none;padding:0;margin:0}
+ul.l li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:baseline}
+ul.l li em{font-style:normal;color:var(--mute);font-size:12px;flex:none;width:76px}
+.tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;flex:none}
+.tag.m{background:rgba(120,220,140,.18);color:#9fe8ad}.tag.o{background:rgba(255,180,60,.2);color:#ffc96b}.tag.p{background:rgba(255,255,255,.1);color:#cfd5e2}.tag.d{background:rgba(255,92,138,.2);color:#ff9ab6}.tag.g{background:rgba(138,147,166,.22);color:#c3c9d6}
+.track{margin:10px 0 4px;font-weight:700;color:#fff;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;color:#fff}
+.links a:hover{background:rgba(255,255,255,.15)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:var(--sky);font:600 20px Fredoka,sans-serif;transition:opacity .6s}
+@media(max-width:700px){#panel{top:auto;height:72vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(105%)}#title p{display:none}#legend{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#panel,.pill{transition:none}}
+</style>
+</head>
+<body>
+<div id="loading">Growing the tree…</div>
+<div id="scene"></div>
+<div id="top">
+  <div id="title">
+    <h1>Ahmed Tetteh's project tree</h1>
+    <p>Every project in one place. Drag to spin around, then click a canopy or a name to step in. Green halos pass CI, red ones fail.</p>
+    <div id="legend"></div><div id="cilegend"></div>
+  </div>
+  <button id="civ" aria-pressed="false">Status board: off</button>
+</div>
+<button id="back">Whole tree</button>
+<nav id="rail" aria-label="Projects"></nav>
+<aside id="panel" aria-live="polite"></aside>
+
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+{
+const inline=document.getElementById('data');
+async function loadData(){
+  for(const u of ['https://raw.githubusercontent.com/kingswanzy2020/kingswanzy2020.github.io/project-tree-data/data.json','data.json']){
+    try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+  }
+  document.getElementById('loading').textContent='The project data could not be loaded. Try again in a minute.';throw new Error('no data');
+}
+const D=inline?JSON.parse(inline.textContent):await loadData();
+if(D.title){document.title=D.title;const h=document.querySelector('h1');if(h)h.textContent=D.title}
+const itemOf=x=>typeof x==='string'?{n:x,state:'bud'}:x;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ---------- renderer, scene, camera ----------
+const host=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+host.appendChild(renderer.domElement);
+const labels=new CSS2DRenderer();labels.setSize(innerWidth,innerHeight);
+Object.assign(labels.domElement.style,{position:'absolute',top:'0',left:'0',pointerEvents:'none'});
+host.appendChild(labels.domElement);
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0b1330,0.018);
+const sky=document.createElement('canvas');sky.width=4;sky.height=256;
+{const g=sky.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#050a1f');gr.addColorStop(.55,'#13235a');gr.addColorStop(1,'#1d3a5c');g.fillStyle=gr;g.fillRect(0,0,4,256)}
+scene.background=new THREE.CanvasTexture(sky);
+
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,400);
+const home={pos:new THREE.Vector3(0,9,26),target:new THREE.Vector3(0,6.2,0)};
+if(innerWidth<700)home.pos.set(0,10,34);
+camera.position.copy(home.pos);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.copy(home.target);controls.enableDamping=true;controls.dampingFactor=.06;
+controls.minDistance=5;controls.maxDistance=60;controls.maxPolarAngle=Math.PI*0.53;
+controls.autoRotate=!calm;controls.autoRotateSpeed=0.45;
+
+// ---------- light ----------
+scene.add(new THREE.HemisphereLight(0x9fb6ff,0x1d3a1a,0.9));
+const moonLight=new THREE.DirectionalLight(0xdfe8ff,1.9);
+moonLight.position.set(-14,26,-10);moonLight.castShadow=true;
+moonLight.shadow.mapSize.set(2048,2048);Object.assign(moonLight.shadow.camera,{left:-16,right:16,top:16,bottom:-16,far:80});
+scene.add(moonLight);
+const warm=new THREE.PointLight(0xffc27a,40,18,1.6);warm.position.set(0,4,4);scene.add(warm);
+
+// ---------- textures from canvas ----------
+const glowTex=(inner,outer)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,inner);r.addColorStop(.35,outer);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)};
+const dotTex=glowTex('rgba(255,255,255,1)','rgba(255,255,255,.35)');
+
+// ---------- sky: stars + moon ----------
+{const n=1800,p=new Float32Array(n*3);for(let i=0;i<n;i++){const t=rnd()*Math.PI*2,u=rnd()*0.9+0.08,r=150;p.set([r*Math.cos(t)*Math.sqrt(1-u*u),r*u,r*Math.sin(t)*Math.sqrt(1-u*u)],i*3)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.1,map:dotTex,transparent:true,depthWrite:false,fog:false,color:0xdfe6ff})))}
+const moon=new THREE.Mesh(new THREE.SphereGeometry(4,32,32),new THREE.MeshBasicMaterial({color:0xfff6dc,fog:false}));
+moon.position.set(-60,62,-90);scene.add(moon);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,244,210,.7)','rgba(160,190,255,.18)'),transparent:true,depthWrite:false,fog:false}));
+halo.scale.set(40,40,1);halo.position.copy(moon.position);scene.add(halo);
+
+// ---------- island ----------
+const grass=new THREE.MeshStandardMaterial({color:0x2f6b2c,roughness:.95,flatShading:true});
+const island=new THREE.Mesh(new THREE.CylinderGeometry(11,10.4,0.9,72,1),grass);island.position.y=-0.45;island.receiveShadow=true;scene.add(island);
+const rock=new THREE.Mesh(new THREE.ConeGeometry(10.4,7,24,3),new THREE.MeshStandardMaterial({color:0x4a3a30,roughness:1,flatShading:true}));
+rock.rotation.x=Math.PI;rock.position.y=-4.4;scene.add(rock);
+{const pos=rock.geometry.attributes.position;for(let i=0;i<pos.count;i++){if(pos.getY(i)<3.4){pos.setX(i,pos.getX(i)*(0.85+rnd()*0.3));pos.setZ(i,pos.getZ(i)*(0.85+rnd()*0.3))}}rock.geometry.computeVertexNormals()}
+// flowers
+{const cols=[0xffd166,0xff7aa8,0x9bf6ff,0xffffff,0xc77dff];for(let i=0;i<120;i++){const a=rnd()*Math.PI*2,r=2.5+rnd()*8;const f=new THREE.Mesh(new THREE.SphereGeometry(0.07,6,6),new THREE.MeshBasicMaterial({color:cols[i%5]}));f.position.set(Math.cos(a)*r,0.06,Math.sin(a)*r);scene.add(f)}}
+
+// ---------- helpers ----------
+const bark=new THREE.MeshStandardMaterial({color:0x5b3a26,roughness:.9,flatShading:true});
+function tube(points,r0,r1,mat){
+  const curve=new THREE.CatmullRomCurve3(points),seg=40,rad=8;
+  const geo=new THREE.TubeGeometry(curve,seg,1,rad,false);
+  const pos=geo.attributes.position,c=new THREE.Vector3(),v=new THREE.Vector3();
+  for(let i=0;i<=seg;i++){const t=i/seg,r=r0+(r1-r0)*t;curve.getPointAt(t,c);for(let j=0;j<=rad;j++){const k=i*(rad+1)+j;v.fromBufferAttribute(pos,k).sub(c).multiplyScalar(r).add(c);pos.setXYZ(k,v.x,v.y,v.z)}}
+  geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,mat);m.castShadow=true;scene.add(m);return curve;
+}
+const pickables=[];
+function canopy(center,size,color,pid,count=9,glow=0.18){
+  const g=new THREE.Group();g.position.copy(center);
+  const col=new THREE.Color(color);
+  for(let i=0;i<count;i++){
+    const shade=col.clone().offsetHSL((rnd()-.5)*.05,(rnd()-.5)*.1,(rnd()-.5)*.14);
+    const mat=new THREE.MeshStandardMaterial({color:shade,roughness:.65,flatShading:true,emissive:col,emissiveIntensity:glow});
+    const s=size*(0.45+rnd()*0.45);
+    const m=new THREE.Mesh(new THREE.IcosahedronGeometry(s,1),mat);
+    const a=rnd()*Math.PI*2,r=size*0.55*rnd();
+    m.position.set(Math.cos(a)*r,(rnd()-.3)*size*0.6,Math.sin(a)*r);
+    m.castShadow=true;m.userData.pid=pid;g.add(m);pickables.push(m);
+  }
+  scene.add(g);return g;
+}
+function pill(p,size){
+  const el=document.createElement('div');
+  el.className='pill'+(size?' '+size:'');el.tabIndex=0;el.setAttribute('role','button');
+  el.style.setProperty('--c',p.color);
+  el.innerHTML=`<span class="bd">${esc(p.short||p.name.slice(0,2).toUpperCase())}</span><span><b>${esc(p.name)}</b>${p.sub?`<small>${esc(p.sub)}</small>`:''}</span>`;
+  el.style.pointerEvents='auto';
+  const go=()=>focus(p.id);el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  return new CSS2DObject(el);
+}
+function branchLabel(text,state,color){
+  const el=document.createElement('div');el.className='bl';el.style.setProperty('--c',state==='open'?'#ffb347':color);
+  el.textContent=(state==='open'?'● ':'')+text;const o=new CSS2DObject(el);o.visible=false;return o;
+}
+
+// ---------- CI halos ----------
+const ciTex=glowTex('rgba(255,255,255,.9)','rgba(255,255,255,.25)');
+const halos=[];
+function addHalo(rec,pos,scale,state){
+  if(state!=='pass'&&state!=='fail'&&state!=='running')return;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ciTex,color:D.cistates[state].c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55}));
+  sp.position.copy(pos);sp.scale.set(scale,scale,1);sp.userData={state,base:scale};scene.add(sp);rec.halos.push(sp);halos.push(sp);
+}
+let ciMode=false;
+function setCiMode(on){
+  ciMode=on;document.body.classList.toggle('ci',on);
+  const b=document.getElementById('civ');b.setAttribute('aria-pressed',on);b.textContent='Status board: '+(on?'on':'off');
+  for(const k in P){const r=P[k],st=r.p.ci?.state||'none';
+    r.canopies.forEach((g,gi)=>{const s=gi===0?st:(g.userData.ci||'none');const c=new THREE.Color(on?D.cistates[s].c:0);
+      g.children.forEach(m=>{m.userData.orig??=m.material.color.clone();m.userData.origE??=m.material.emissive.clone();
+        if(on){m.material.color.copy(c).multiplyScalar(s==='none'||s==='unknown'?0.45:0.8);m.material.emissive.copy(c)}else{m.material.color.copy(m.userData.orig);m.material.emissive.copy(m.userData.origE)}})});}
+}
+
+// ---------- trunk ----------
+tube([new THREE.Vector3(0,-0.2,0),new THREE.Vector3(0.25,2,0.1),new THREE.Vector3(-0.15,4.2,0),new THREE.Vector3(0,6.6,0)],1.05,0.45,bark);
+// roots
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.3;tube([new THREE.Vector3(0,0.6,0),new THREE.Vector3(Math.cos(a)*1.2,0.15,Math.sin(a)*1.2),new THREE.Vector3(Math.cos(a)*2.2,-0.05,Math.sin(a)*2.2)],0.35,0.06,bark)}
+const trunkLabel=new CSS2DObject(Object.assign(document.createElement('div'),{className:'pill big',innerHTML:'<span class="bd" style="--c:#ffd9a0">AT</span><span><b>Ahmed Tetteh</b><small>DevOps portfolio</small></span>'}));
+trunkLabel.element.style.setProperty('--c','#ffd9a0');trunkLabel.element.style.pointerEvents='auto';trunkLabel.element.tabIndex=0;
+trunkLabel.element.addEventListener('click',()=>focus('overview'));
+trunkLabel.position.set(0,1.6,1.2);scene.add(trunkLabel);
+
+// ---------- limbs, one per project ----------
+const layout={
+  sre:{h:5.2,a:-1.57,r:7.2,y:10.6,size:2.6},
+  ticketdrop:{h:4.4,a:-0.55,r:7.4,y:8.4,size:2.4},
+  fastapi:{h:4.8,a:0.55,r:6.8,y:9.4,size:1.9},
+  aisre:{h:3.6,a:-2.45,r:6.6,y:7.2,size:1.7},
+  '5g':{h:3.2,a:2.2,r:6.4,y:6.8,size:1.8},
+  site:{h:5.8,a:1.4,r:4.6,y:11.8,size:1.6},
+  collection:{h:3.8,a:3.0,r:7.0,y:8.6,size:2.2}
+};
+const P={};const fruits=[];
+for(const p of D.projects){
+  const L=layout[p.id];
+  const start=new THREE.Vector3(0,L.h,0);
+  const end=new THREE.Vector3(Math.cos(L.a)*L.r,L.y,Math.sin(L.a)*L.r);
+  const mid=start.clone().lerp(end,.45);mid.y+=1.2;
+  const mat=bark.clone();
+  const curve=tube([start,mid,end],p.id==='sre'?0.42:0.34,0.14,mat);
+  const main=canopy(end.clone().add(new THREE.Vector3(0,L.size*0.35,0)),L.size,p.color,p.id,p.id==='sre'?12:9,p.status==='hold'?0.08:0.2);
+  const lab=pill(p,p.id==='sre'||p.id==='ticketdrop'?'big':'');
+  lab.position.copy(end).add(new THREE.Vector3(0,L.size*1.25+0.4,0));scene.add(lab);
+  const rec={p,end,size:L.size,canopies:[main],bLabels:[],lab,halos:[]};
+  addHalo(rec,main.position,L.size*4.2,p.ci.state);
+  // twigs: git branches (or tracks / folders)
+  let twigs;
+  if(p.tracks)twigs=p.tracks.map(t=>[t.name.split(':')[0],'track',t.items.length,t.items.map(itemOf)]);
+  else if(p.folders)twigs=p.folders.map(f=>[f[0],'folder',f[1]]);
+  else twigs=p.branches.filter(b=>b[0]!=='main').map(b=>[b[0],b[1],b[2]||1]);
+  twigs.forEach((t,i)=>{
+    const tt=0.55+0.4*(i+1)/(twigs.length+1);
+    const base=curve.getPointAt(tt);
+    const side=L.a+((i%2?1:-1)*(0.55+0.15*(i>>1)));
+    const len=1.3+(t[1]==='track'?1.2:0)+rnd()*0.6;
+    const tip=base.clone().add(new THREE.Vector3(Math.cos(side)*len,0.9+rnd()*1.1,Math.sin(side)*len));
+    tube([base,base.clone().lerp(tip,.5).add(new THREE.Vector3(0,.35,0)),tip],0.09,0.04,bark);
+    let leafColor=p.color,glow=0.15,sz=0.55;
+    if(t[1]==='open'){leafColor='#ffb347';glow=0.7;sz=0.45}
+    if(t[2]==='fail'){leafColor='#ff3b3b';glow=0.9}
+    if(t[1]==='track'||t[1]==='folder'){sz=0.45+0.11*t[2]}
+    const cc=canopy(tip,sz,leafColor,p.id,t[1]==='folder'||t[1]==='track'?5:3,glow);cc.userData.ci=(t[2]==='pass'||t[2]==='fail')?t[2]:null;rec.canopies.push(cc);
+    if(t[2]==='pass'||t[2]==='fail')addHalo(rec,tip,sz*3.6,t[2]);
+    if(t[1]==='track'){ // one bud per planned build: grey until real work shows up, then it sprouts
+      t[3].forEach((it,k)=>{const a=k/t[2]*Math.PI*2;
+        const at=tip.clone().add(new THREE.Vector3(Math.cos(a)*sz*0.95,-sz*0.35+(k%2)*0.3,Math.sin(a)*sz*0.95));
+        if(it.state==='started'){
+          const out=at.clone().add(new THREE.Vector3(Math.cos(a)*0.55,0.45,Math.sin(a)*0.55));
+          tube([at,at.clone().lerp(out,.5).add(new THREE.Vector3(0,.15,0)),out],0.05,0.025,bark);
+          const sp=canopy(out,0.32,p.color,p.id,3,0.75);sp.userData.ci=(it.ci==='pass'||it.ci==='fail')?it.ci:null;rec.canopies.push(sp);
+          if(it.ci==='pass'||it.ci==='fail')addHalo(rec,out,1.3,it.ci);
+          const f=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,12),new THREE.MeshBasicMaterial({color:0xffffff}));f.position.copy(out);scene.add(f);fruits.push(f);
+        }else{
+          const b=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),new THREE.MeshStandardMaterial({color:0x8a93a6,roughness:.85,flatShading:true}));
+          b.position.copy(at);b.castShadow=true;scene.add(b);
+        }});
+    }
+    const bl=branchLabel(t[1]==='folder'?`${t[0]} · ${t[2]}`:t[1]==='track'?`${t[0]} · ${t[3].filter(i=>i.state==='started').length} of ${t[2]} started`:t[0],t[1],p.color);
+    bl.position.copy(tip).add(new THREE.Vector3(0,sz+0.35,0));scene.add(bl);rec.bLabels.push(bl);
+  });
+  P[p.id]=rec;
+}
+
+// ---------- bushes: smaller repos ----------
+D.bushes.forEach((b,i)=>{
+  const a=i/D.bushes.length*Math.PI*2+0.25,r=8.4;
+  const pos=new THREE.Vector3(Math.cos(a)*r,0.45,Math.sin(a)*r);
+  b.short=b.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();b.sub='';
+  const c=canopy(pos,0.75,b.color,b.id,5,0.22);
+  const lab=pill(b,'sm');lab.position.copy(pos).add(new THREE.Vector3(0,1.3,0));scene.add(lab);
+  P[b.id]={p:b,end:pos,size:0.8,canopies:[c],bLabels:[],lab,bush:true,halos:[]};
+});
+
+// ---------- fireflies ----------
+const FN=calm?30:80,fp=new Float32Array(FN*3),fseed=[];
+for(let i=0;i<FN;i++){fseed.push([rnd()*Math.PI*2,2+rnd()*9,0.5+rnd()*6,0.3+rnd()*0.7]);}
+const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+scene.add(new THREE.Points(fg,new THREE.PointsMaterial({size:0.32,map:dotTex,color:0xe9ff8a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+
+// ---------- UI: legend, rail, panel ----------
+document.getElementById('legend').innerHTML=Object.values(D.statuses).map(s=>`<span style="--c:${s.c}">${esc(s.label)}</span>`).join('')+`<span style="--c:#ffb347">Branch not merged</span>`;
+document.getElementById('cilegend').innerHTML=['pass','fail','none'].map(k=>`<span style="--c:${D.cistates[k].c}">${esc(D.cistates[k].label)}</span>`).join('');
+document.getElementById('civ').addEventListener('click',()=>setCiMode(!ciMode));
+const rail=document.getElementById('rail');
+rail.innerHTML=[{id:'overview',name:'Everything',color:'#ffd9a0'},...D.projects,...D.bushes].map(p=>`<button data-id="${esc(p.id)}" style="--c:${p.color}"><i></i>${esc(p.name)}</button>`).join('');
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)focus(b.dataset.id)});
+const panel=document.getElementById('panel'),back=document.getElementById('back');
+
+const st=s=>D.statuses[s]||D.statuses.built;
+const linksHtml=(arr)=>`<div class="links">${arr.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`;
+function panelFor(id){
+  if(id==='overview'){
+    const counts={};D.projects.forEach(p=>counts[p.status]=(counts[p.status]||0)+1);
+    return `<button class="x" aria-label="Close">✕</button><div style="--c:#ffd9a0"><h2>Everything</h2>
+    <p class="lead">${D.projects.length} main projects on the tree and ${D.bushes.length} smaller repos as bushes around it. Click any canopy to step in.</p>
+    <div class="figs"><div><b>${D.projects.length+D.bushes.length}</b><span>projects shown</span></div><div><b>${counts.progress||0}</b><span>in progress</span></div><div><b>${D.projects.flatMap(p=>(p.tracks||[]).flatMap(t=>t.items.map(itemOf))).filter(i=>i.state!=='started').length}</b><span>SRE builds not started</span></div></div>
+    <h3>Where things stand</h3><ul class="l">${D.projects.map(p=>`<li><span class="tag ${p.status==='progress'?'o':p.status==='planned'?'d':p.status==='hold'?'p':'m'}">${esc(st(p.status).label)}</span>${esc(p.name)}</li>`).join('')}</ul>
+    ${D.general&&D.general.length?`<h3>Your pages</h3>${linksHtml(D.general)}`:''}
+    <h3>Pipelines</h3><ul class="l">${D.projects.map(p=>`<li><span class="dot" style="--s:${D.cistates[p.ci.state].c}"></span>${esc(p.name)}: ${esc(p.ci.summary)}</li>`).join('')}</ul>
+    <p class="note">Snapshot: ${esc(D.snapshot)}. Turn on the status board to colour the whole tree by pipeline.</p></div>`;
+  }
+  const r=P[id];if(!r)return '';const p=r.p;
+  if(r.bush)return `<button class="x" aria-label="Close">✕</button><div style="--c:${p.color}"><h2>${esc(p.name)}</h2><span class="status" style="--s:${D.statuses.built.c}">Built</span> <span class="status" style="--s:${D.cistates[p.ci.state].c}">${esc(D.cistates[p.ci.state].label)}</span><p class="lead">${esc(p.note)}</p><h3>Links</h3>${linksHtml([['Repo','https://github.com/kingswanzy2020/'+p.repo]])}</div>`;
+  const s=st(p.status);
+  let extra='';
+  if(p.phases)extra+=`<h3>Phases</h3><ul class="l">${p.phases.map(f=>`<li><em>Phase ${esc(f[0])}</em><span style="flex:1">${esc(f[1])}</span><span class="tag ${f[2]==='now'?'o':'m'}">${f[2]==='now'?'In progress':'Written up'}</span></li>`).join('')}</ul>`;
+  if(p.proof)extra+=`<p class="lead"><b>From the proof doc:</b> ${esc(p.proof)}</p>`;
+  if(p.tracks){const all=p.tracks.flatMap(t=>t.items.map(itemOf)),on=all.filter(i=>i.state==='started').length;
+    extra+=`<h3>The ${all.length} builds</h3><p class="note">${on} of ${all.length} started. A grey bud sprouts into a glowing branch once a build has its first commit.</p>`+p.tracks.map(t=>`<div class="track">${esc(t.name)}</div><ul class="l">${t.items.map(itemOf).map(i=>i.state==='started'?`<li><span class="tag o">Started</span><span style="flex:1">${esc(i.n)}</span><em>${esc(i.commits)} ${i.commits==1?'commit':'commits'}${i.last?' · '+esc(i.last):''}</em>${i.ci&&D.cistates[i.ci]?`<span class="dot" title="${esc(D.cistates[i.ci].label)}" style="--s:${D.cistates[i.ci].c}"></span>`:''}</li>`:`<li><span class="tag g">Not started</span>${esc(i.n)}</li>`).join('')}</ul>`).join('')+(p.short_path?`<p class="note">${esc(p.short_path)}</p>`:'');}
+  if(p.folders)extra+=`<h3>Folders</h3><ul class="l">${p.folders.map(f=>`<li><em>${f[1]} ${f[1]>1?'projects':'project'}</em>${esc(f[0])}</li>`).join('')}</ul>`;
+  const br=`<h3>Branches</h3><ul class="l">${p.branches.map(b=>`<li><span class="tag ${b[1]==='open'?'o':'m'}">${b[1]==='open'?'Not merged':'Merged'}</span><span style="flex:1">${esc(b[0])}</span>${b[2]?`<span class="dot" title="${esc(D.cistates[b[2]].label)}" style="--s:${D.cistates[b[2]].c}"></span>`:''}</li>`).join('')}</ul>`;
+  const c=p.ci,cs=D.cistates[c.state];
+  const ciHtml=`<h3>Pipeline</h3><span class="status" style="--s:${cs.c}">${esc(c.summary)}</span>
+   ${c.runs.length?`<div style="margin-top:8px">${c.runs.map(r=>`<div class="cirow"><span class="dot" style="--s:${D.cistates[r[2]].c}"></span><span><b>${esc(r[0])}</b> on ${esc(r[1])} · ${esc(r[3])}</span><a href="${esc(r[4])}" target="_blank" rel="noopener">Open run</a></div>`).join('')}</div>`:''}
+   ${c.note?`<p class="note" style="margin-top:8px">${esc(c.note)}</p>`:''}`;
+  const cm=`<h3>Latest commits</h3><ul class="l">${p.commits.map(c=>`<li><em>${esc(c[0])}</em>${esc(c[1])}</li>`).join('')}</ul>`;
+  const pages=p.pages&&p.pages.length?`<h3>Your pages</h3>${linksHtml(p.pages)}`:'';
+  return `<button class="x" aria-label="Close">✕</button><div style="--c:${p.color}">
+   <h2>${esc(p.name)}</h2><span class="status" style="--s:${s.c}">${esc(s.label)}</span> <span class="note">${esc(p.dates)}</span>
+   <p class="lead">${esc(p.lead)}</p>
+   <div class="figs">${p.figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>
+   ${ciHtml}${extra}${br}${cm}<h3>Links</h3>${linksHtml(p.links)}${pages}
+   <p class="note">Snapshot: ${esc(D.snapshot)}.</p></div>`;
+}
+
+// ---------- camera glide ----------
+let anim=null,focused=null;
+function glide(toPos,toTarget,ms=1400){
+  const fp=camera.position.clone(),ft=controls.target.clone(),t0=performance.now();
+  if(calm)ms=1;
+  anim=now=>{let k=Math.min(1,(now-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    camera.position.lerpVectors(fp,toPos,k);controls.target.lerpVectors(ft,toTarget,k);if(k>=1)anim=null};
+}
+function showBranches(id){for(const k in P)P[k].bLabels.forEach(l=>l.visible=(k===id))}
+function focus(id){
+  focused=id;controls.autoRotate=false;
+  panel.innerHTML=panelFor(id);panel.classList.add('open');back.style.display='block';
+  panel.querySelector('.x').addEventListener('click',unfocus);
+  if(id==='overview'){showBranches(null);glide(home.pos.clone(),home.target.clone())}
+  else{const r=P[id];const t=r.end.clone().add(new THREE.Vector3(0,r.size*0.4,0));
+    const out=new THREE.Vector3(r.end.x,0,r.end.z).normalize();if(!out.lengthSq())out.set(0,0,1);
+    const dist=(r.bush?6:9+r.size*1.6)*(innerWidth<700?1.35:1);
+    const pos=t.clone().add(out.multiplyScalar(dist)).add(new THREE.Vector3(0,2.2,0));
+    if(innerWidth>=700){const side=new THREE.Vector3().subVectors(pos,t).cross(new THREE.Vector3(0,1,0)).normalize().multiplyScalar(-3);pos.add(side);t.add(side)}
+    else t.y-=2.2;
+    showBranches(id);glide(pos,t)}
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function unfocus(){focused=null;panel.classList.remove('open');back.style.display='none';showBranches(null);glide(home.pos.clone(),home.target.clone());controls.autoRotate=!calm;history.replaceState(null,'',location.pathname+location.search)}
+back.addEventListener('click',unfocus);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&focused)unfocus()});
+
+// ---------- picking ----------
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let hovered=null,down=null;
+function pick(e){mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(pickables,false)[0];return h?h.object.userData.pid:null}
+renderer.domElement.addEventListener('pointermove',e=>{const id=pick(e);if(id!==hovered){if(hovered)setGlow(hovered,1);hovered=id;if(id)setGlow(id,2.4);renderer.domElement.style.cursor=id?'pointer':'grab'}});
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=pick(e);if(id)focus(id)}down=null});
+function setGlow(id,f){const r=P[id];if(!r)return;r.canopies.forEach(g=>g.children.forEach(m=>{m.userData.base??=m.material.emissiveIntensity;m.material.emissiveIntensity=m.userData.base*f}))}
+
+// ---------- loop ----------
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(now=>{
+  const t=clock.getElapsedTime();
+  if(anim)anim(now);
+  if(!calm){for(let i=0;i<FN;i++){const s=fseed[i];const a=s[0]+t*0.12*s[3];fp.set([Math.cos(a)*s[1]+Math.sin(t*s[3]+i)*0.6,s[2]+Math.sin(t*0.8*s[3]+i)*0.8,Math.sin(a)*s[1]+Math.cos(t*0.7+i)*0.6],i*3)}fg.attributes.position.needsUpdate=true;
+    fruits.forEach((f,i)=>f.scale.setScalar(1+Math.sin(t*2+i)*0.18));
+    halos.forEach((h,i)=>{const k=h.userData.state==='fail'?3.2:1.4;const s=h.userData.base*(1+Math.sin(t*k+i)*0.08);h.scale.set(s,s,1);h.material.opacity=(ciMode?.85:.45)+Math.sin(t*k+i)*0.12});
+    for(const k in P)P[k].canopies[0].rotation.y=Math.sin(t*0.4+k.length)*0.04;}
+  else if(t<0.1){for(let i=0;i<FN;i++){const s=fseed[i];fp.set([Math.cos(s[0])*s[1],s[2],Math.sin(s[0])*s[1]],i*3)}fg.attributes.position.needsUpdate=true}
+  controls.update();renderer.render(scene,camera);labels.render(scene,camera);
+});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);labels.setSize(innerWidth,innerHeight)});
+const L=document.getElementById('loading');L.style.opacity=0;setTimeout(()=>L.remove(),700);
+const h=location.hash.slice(1);if(h==='status-board')setCiMode(true);else if(h&&(P[h]||h==='overview'))setTimeout(()=>focus(h),400);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&(P[id]||id==='overview')&&id!==focused)focus(id)});
+}
+</script>
+</body>
+</html>

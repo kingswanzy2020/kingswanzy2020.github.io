@@ -1,0 +1,635 @@
+{
+ "owner": "kingswanzy2020",
+ "title": "Ahmed Tetteh's project tree",
+ "data_branch": "project-tree-data",
+ "skip_workflows": [
+  ".github/workflows/refresh-project-tree.yml"
+ ],
+ "statuses": {
+  "progress": {
+   "label": "In progress",
+   "c": "#ffb347"
+  },
+  "built": {
+   "label": "Built",
+   "c": "#7ee081"
+  },
+  "hold": {
+   "label": "On hold",
+   "c": "#8fa8ff"
+  },
+  "planned": {
+   "label": "Up next",
+   "c": "#ff7aa8"
+  }
+ },
+ "cistates": {
+  "pass": {
+   "label": "CI passing",
+   "c": "#3dff7a"
+  },
+  "fail": {
+   "label": "CI failing",
+   "c": "#ff3b3b"
+  },
+  "running": {
+   "label": "CI running",
+   "c": "#ffb347"
+  },
+  "none": {
+   "label": "No CI",
+   "c": "#8a93a6"
+  },
+  "unknown": {
+   "label": "CI not read",
+   "c": "#8a93a6"
+  }
+ },
+ "projects": [
+  {
+   "id": "sre",
+   "name": "SRE roadmap",
+   "short": "SR",
+   "repo": "decision-driven-devops",
+   "color": "#ff5c8a",
+   "status": "planned",
+   "sub": "17 projects · up next",
+   "dates": "Set up 6 to 7 Oct 2026",
+   "lead": "Your decision-driven roadmap of 17 DevOps and SRE projects in three tracks. The starter files, ADR templates, break-it plans and the shared trading-platform landscape are on GitHub. None of the 17 builds is pushed yet.",
+   "tracks": [
+    {
+     "name": "Track A: build and run one system well",
+     "items": [
+      {
+       "n": "01 Multi-env IaC and drift detection",
+       "path": "projects/01-iac-multi-env",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "01-iac-multi-env",
+       "ci_match": "01-iac-multi-env"
+      },
+      {
+       "n": "02 Fast and safe CI/CD",
+       "path": "projects/02-cicd-fast-and-safe",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "02-cicd-fast-and-safe",
+       "ci_match": "02-cicd-fast-and-safe"
+      },
+      {
+       "n": "03 Zero-downtime deploys",
+       "path": "projects/03-zero-downtime-deploys",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "03-zero-downtime-deploys",
+       "ci_match": "03-zero-downtime-deploys"
+      },
+      {
+       "n": "04 Observability and SLOs",
+       "path": "projects/04-observability-slos",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "04-observability-slos",
+       "ci_match": "04-observability-slos"
+      },
+      {
+       "n": "05 Secrets and rotation",
+       "path": "projects/05-secrets-and-rotation",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "05-secrets-and-rotation",
+       "ci_match": "05-secrets-and-rotation"
+      },
+      {
+       "n": "06 Backup and disaster recovery",
+       "path": "projects/06-backup-and-dr",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "06-backup-and-dr",
+       "ci_match": "06-backup-and-dr"
+      },
+      {
+       "n": "07 Cost-aware autoscaling",
+       "path": "projects/07-cost-aware-autoscaling",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "07-cost-aware-autoscaling",
+       "ci_match": "07-cost-aware-autoscaling"
+      },
+      {
+       "n": "08 Internal developer platform",
+       "path": "projects/08-internal-developer-platform",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "08-internal-developer-platform",
+       "ci_match": "08-internal-developer-platform"
+      }
+     ]
+    },
+    {
+     "name": "Track B: the systems underneath",
+     "items": [
+      {
+       "n": "09 Reliable Kafka streaming",
+       "path": "projects/09-kafka-streaming-reliability",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "09-kafka-streaming-reliability",
+       "ci_match": "09-kafka-streaming-reliability"
+      },
+      {
+       "n": "10 Linux performance and tail latency",
+       "path": "projects/10-linux-performance-latency",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "10-linux-performance-latency",
+       "ci_match": "10-linux-performance-latency"
+      },
+      {
+       "n": "11 Ansible for a hybrid fleet",
+       "path": "projects/11-ansible-fleet-config",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "11-ansible-fleet-config",
+       "ci_match": "11-ansible-fleet-config"
+      }
+     ]
+    },
+    {
+     "name": "Track C: reliability operations",
+     "items": [
+      {
+       "n": "12 Incident response",
+       "path": "projects/12-incident-response",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "12-incident-response",
+       "ci_match": "12-incident-response"
+      },
+      {
+       "n": "13 Toil automation",
+       "path": "projects/13-toil-automation",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "13-toil-automation",
+       "ci_match": "13-toil-automation"
+      },
+      {
+       "n": "14 Alert triage pipeline",
+       "path": "projects/14-alert-triage-pipeline",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "14-alert-triage-pipeline",
+       "ci_match": "14-alert-triage-pipeline"
+      },
+      {
+       "n": "15 Monitoring coverage audit",
+       "path": "projects/15-monitoring-coverage-audit",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "15-monitoring-coverage-audit",
+       "ci_match": "15-monitoring-coverage-audit"
+      },
+      {
+       "n": "16 Reliability reporting",
+       "path": "projects/16-reliability-reporting",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "16-reliability-reporting",
+       "ci_match": "16-reliability-reporting"
+      },
+      {
+       "n": "17 Reliability governance",
+       "path": "projects/17-reliability-governance",
+       "since": "2026-10-07T00:00:00Z",
+       "slug": "17-reliability-governance",
+       "ci_match": "17-reliability-governance"
+      }
+     ]
+    }
+   ],
+   "short_path": "Short on time for an SRE role, the roadmap suggests 04, 09, 12, 14, 16, 17.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/decision-driven-devops"
+    ],
+    [
+     "Project map",
+     "https://github.com/kingswanzy2020/decision-driven-devops/blob/main/PROJECT-MAP.md"
+    ]
+   ],
+   "repos": [
+    "decision-driven-devops"
+   ],
+   "figs": [
+    {
+     "v": "17",
+     "l": "projects"
+    },
+    {
+     "v": "3",
+     "l": "tracks"
+    },
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    }
+   ],
+   "ci_none": {
+    "summary": "No pipeline yet",
+    "note": "Each build will add its own pipeline as you go."
+   }
+  },
+  {
+   "id": "ticketdrop",
+   "name": "TicketDrop",
+   "short": "TD",
+   "repo": "ticketdrop",
+   "color": "#ff9f1c",
+   "status": "progress",
+   "sub": "Phase 6 in progress",
+   "dates": "Oct 2026 to now",
+   "lead": "Nine Go services selling tickets that must never oversell, lose an order or charge twice. Phases 1 to 5 are written up in the journal. Phase 6, the release flow and EKS, is in progress.",
+   "phases": [
+    [
+     "1",
+     "Services, local",
+     "done"
+    ],
+    [
+     "2",
+     "Kubernetes on Docker Desktop",
+     "done"
+    ],
+    [
+     "3",
+     "CI",
+     "done"
+    ],
+    [
+     "4",
+     "AWS with Terraform",
+     "done"
+    ],
+    [
+     "5",
+     "GitOps platform",
+     "done"
+    ],
+    [
+     "6",
+     "Release flow and EKS",
+     "now"
+    ]
+   ],
+   "proof": "400 concurrent hold requests for 100 tickets gave exactly 100 holds.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/ticketdrop"
+    ],
+    [
+     "GitOps repo",
+     "https://github.com/kingswanzy2020/ticketdrop-gitops"
+    ],
+    [
+     "Decisions",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/DECISIONS.md"
+    ],
+    [
+     "Proof",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/PROOF.md"
+    ],
+    [
+     "Journal",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/JOURNAL.md"
+    ],
+    [
+     "Troubleshooting",
+     "https://github.com/kingswanzy2020/ticketdrop/blob/main/docs/TROUBLESHOOTING.md"
+    ]
+   ],
+   "repos": [
+    "ticketdrop",
+    "ticketdrop-gitops"
+   ],
+   "figs": [
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    },
+    {
+     "m": "prs_merged",
+     "one": "PR merged",
+     "many": "PRs merged"
+    },
+    {
+     "v": "9",
+     "l": "services"
+    }
+   ],
+   "repo_labels": {
+    "ticketdrop-gitops": "gitops"
+   }
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI + React",
+   "short": "FR",
+   "repo": "sample-fastapi-react",
+   "color": "#9b5de5",
+   "status": "built",
+   "sub": "Finished Oct 2026",
+   "dates": "Aug to Oct 2026",
+   "lead": "A docker-compose-only FastAPI, React and Postgres template taken to production in 8 stages: Docker, Terraform on AWS, Ansible, EKS with Helm, GitHub Actions and Secrets Manager, with failure drills written up.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/sample-fastapi-react"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/kubernetes/fastapi-react-project"
+    ]
+   ],
+   "repos": [
+    "sample-fastapi-react"
+   ],
+   "figs": [
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    },
+    {
+     "m": "prs_merged",
+     "one": "PR merged",
+     "many": "PRs merged"
+    },
+    {
+     "m": "open_branches",
+     "one": "branch open",
+     "many": "branches open"
+    }
+   ]
+  },
+  {
+   "id": "aisre",
+   "name": "AI incident pipeline",
+   "short": "AI",
+   "repo": "autonomous-sre",
+   "color": "#00bbf9",
+   "status": "built",
+   "sub": "SRE · built",
+   "dates": "May to Sep 2026",
+   "lead": "Fluent Bit ships Kubernetes error logs to a FastAPI service, a local Ollama model explains the failure, Redis caches the diagnosis, and it opens a GitHub issue and posts to Slack.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/autonomous-sre"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/ai-devops/ai-log-analysis-incident-response"
+    ]
+   ],
+   "repos": [
+    "autonomous-sre"
+   ],
+   "figs": [
+    {
+     "v": "5",
+     "l": "parts"
+    },
+    {
+     "m": "branches",
+     "one": "branch",
+     "many": "branches"
+    },
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    }
+   ],
+   "ci_none": {
+    "summary": "No pipeline",
+    "note": ""
+   }
+  },
+  {
+   "id": "5g",
+   "name": "5G core lab",
+   "short": "5G",
+   "repo": "telco-platform-gitops",
+   "color": "#2ec4b6",
+   "status": "hold",
+   "sub": "On hold for TicketDrop",
+   "dates": "Sep to Dec 2026",
+   "lead": "Open5GS 5G core on Kubernetes, synced by Argo CD. Two slices (eMBB and URLLC) with UERANSIM, per-slice probes, a Grafana dashboard and a load test were merged on 11 Dec. Paused while TicketDrop comes first.",
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/telco-platform-gitops"
+    ],
+    [
+     "Write-up",
+     "https://github.com/kingswanzy2020/Projects/tree/main/kubernetes/gitops-5g-core"
+    ]
+   ],
+   "repos": [
+    "telco-platform-gitops"
+   ],
+   "figs": [
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    },
+    {
+     "m": "prs_merged",
+     "one": "PR merged",
+     "many": "PRs merged"
+    },
+    {
+     "v": "2",
+     "l": "slices"
+    }
+   ],
+   "ci_none": {
+    "summary": "No pipeline",
+    "note": "Argo CD syncs this repo; there is no GitHub Actions workflow."
+   },
+   "tracks": [
+    {
+     "name": "Planned extensions",
+     "items": [
+      {
+       "n": "Network slicing with simulated UEs and per-slice monitoring",
+       "pr_head": "feature/network-slicing-observability"
+      },
+      {
+       "n": "Further extensions, not named yet",
+       "after": "2026-12-11T05:00:00Z",
+       "exclude_branches": [
+        "feature/network-slicing-observability"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "site",
+   "name": "Portfolio site",
+   "short": "PS",
+   "repo": "kingswanzy2020.github.io",
+   "color": "#a7e34b",
+   "status": "built",
+   "sub": "Live",
+   "dates": "Sep to Oct 2026",
+   "lead": "Your case-study site on GitHub Pages, with a page per project. This tree could live beside it later.",
+   "links": [
+    [
+     "Live site",
+     "https://kingswanzy2020.github.io/"
+    ],
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/kingswanzy2020.github.io"
+    ]
+   ],
+   "repos": [
+    "kingswanzy2020.github.io"
+   ],
+   "figs": [
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    },
+    {
+     "m": "prs_merged",
+     "one": "PR merged",
+     "many": "PRs merged"
+    },
+    {
+     "m": "open_branches",
+     "one": "branch open",
+     "many": "branches open"
+    }
+   ]
+  },
+  {
+   "id": "collection",
+   "name": "Projects collection",
+   "short": "PC",
+   "repo": "Projects",
+   "color": "#ffd166",
+   "status": "built",
+   "sub": "33 projects · 8 folders",
+   "dates": "Feb to Oct 2026",
+   "lead": "Your main portfolio repo: 33 write-ups across AWS, Kubernetes, CI/CD, AI DevOps, infrastructure as code, observability and networking.",
+   "folders": [
+    [
+     "aws",
+     9
+    ],
+    [
+     "kubernetes",
+     8
+    ],
+    [
+     "ai-devops",
+     5
+    ],
+    [
+     "ci-cd",
+     5
+    ],
+    [
+     "infrastructure-as-code",
+     2
+    ],
+    [
+     "observability",
+     2
+    ],
+    [
+     "networking",
+     1
+    ],
+    [
+     "drafts",
+     1
+    ]
+   ],
+   "links": [
+    [
+     "Repo",
+     "https://github.com/kingswanzy2020/Projects"
+    ]
+   ],
+   "repos": [
+    "Projects"
+   ],
+   "figs": [
+    {
+     "v": "33",
+     "l": "projects"
+    },
+    {
+     "v": "8",
+     "l": "folders"
+    },
+    {
+     "m": "commits",
+     "one": "commit",
+     "many": "commits"
+    }
+   ],
+   "ci_none": {
+    "summary": "No pipeline",
+    "note": "A write-up repo with no workflows."
+   }
+  }
+ ],
+ "bushes": [
+  {
+   "id": "scoreboard",
+   "name": "Delivery scoreboard",
+   "repo": "delivery-scoreboard",
+   "color": "#f78fb3",
+   "note": "Delivery metrics from git history, with an after-action review."
+  },
+  {
+   "id": "iam",
+   "name": "IAM boundary proof",
+   "repo": "iam-boundary-proof",
+   "color": "#70d6ff",
+   "note": "Permissions boundary as a role ceiling, checked before and after."
+  },
+  {
+   "id": "tfgitops",
+   "name": "Terraform GitOps",
+   "repo": "terraform-gitops",
+   "color": "#c3f584",
+   "note": "Terraform modules with OIDC, checkov and tflint in CI."
+  },
+  {
+   "id": "ansible",
+   "name": "Ansible onboarding",
+   "repo": "Ansible-onboarding",
+   "color": "#ffc6ff",
+   "note": "Team-ready Ansible workstation setup."
+  },
+  {
+   "id": "scanner",
+   "name": "AI security scanner",
+   "repo": "security-scanner",
+   "color": "#ffadad",
+   "note": "AI-assisted security scanner."
+  },
+  {
+   "id": "pipeline",
+   "name": "DevOps pipeline app",
+   "repo": "devops-pipeline-app",
+   "color": "#bdb2ff",
+   "note": "Jenkins CI pipeline with Docker and Terraform."
+  },
+  {
+   "id": "eks",
+   "name": "Production app on EKS",
+   "repo": "production-app-eks",
+   "color": "#9bf6ff",
+   "note": "EKS cluster config, IAM policies and a three-tier Helm chart."
+  }
+ ]
+}
