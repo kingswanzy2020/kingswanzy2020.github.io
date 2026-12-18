@@ -224,7 +224,207 @@
    "ci_none": {
     "summary": "No pipeline yet",
     "note": "Each build will add its own pipeline as you go."
-   }
+   },
+   "deps": [
+    [
+     "01",
+     "11",
+     "optional",
+     "01 provisions the machines; 11 configures them."
+    ],
+    [
+     "01",
+     "05",
+     "optional",
+     "AWS account, tags, state bucket and RDS secret (AWS parts only)."
+    ],
+    [
+     "01",
+     "06",
+     "optional",
+     "AWS account, tags, state bucket and RDS secret (AWS parts only)."
+    ],
+    [
+     "01",
+     "07",
+     "optional",
+     "AWS account, tags, state bucket and RDS secret (AWS parts only)."
+    ],
+    [
+     "02",
+     "03",
+     "optional",
+     "Signed images, promoted by digest."
+    ],
+    [
+     "02",
+     "08",
+     "optional",
+     "Signed images, promoted by digest."
+    ],
+    [
+     "03",
+     "09",
+     "optional",
+     "Run Kafka on Kubernetes (Strimzi) if 09's ADR chooses it."
+    ],
+    [
+     "04",
+     "03",
+     "recommended",
+     "Prometheus and Grafana stack and SLO concepts; recommended first."
+    ],
+    [
+     "04",
+     "09",
+     "recommended",
+     "Prometheus and Grafana stack and SLO concepts; recommended first."
+    ],
+    [
+     "04",
+     "15",
+     "recommended",
+     "Prometheus and Grafana stack and SLO concepts; recommended first."
+    ],
+    [
+     "04",
+     "16",
+     "recommended",
+     "Prometheus and Grafana stack and SLO concepts; recommended first."
+    ],
+    [
+     "05",
+     "01",
+     "optional",
+     "OIDC roles."
+    ],
+    [
+     "05",
+     "02",
+     "optional",
+     "OIDC roles."
+    ],
+    [
+     "05",
+     "11",
+     "optional",
+     "Secrets in playbooks."
+    ],
+    [
+     "09",
+     "10",
+     "optional",
+     "Kafka consumer latency as a second workload."
+    ],
+    [
+     "09",
+     "13",
+     "optional",
+     "Lag and offsets for the stuck-consumer restart and market readiness."
+    ],
+    [
+     "10",
+     "11",
+     "required",
+     "The proven tuning list becomes an Ansible role; required for 11's last task."
+    ],
+    [
+     "12",
+     "14",
+     "recommended",
+     "The triage steps to automate, and game days to measure the effect."
+    ],
+    [
+     "12",
+     "16",
+     "required",
+     "Incident records, needed for attribution."
+    ],
+    [
+     "12",
+     "17",
+     "required",
+     "Incident records, needed for follow-through."
+    ],
+    [
+     "13",
+     "14",
+     "optional",
+     "Read-only actions run as diagnostics."
+    ],
+    [
+     "14",
+     "16",
+     "optional",
+     "Correlation groups give incidents per root cause."
+    ],
+    [
+     "14",
+     "17",
+     "required",
+     "The triage log and feedback, needed for real data."
+    ],
+    [
+     "15",
+     "16",
+     "recommended",
+     "Services without SLIs can't be reported."
+    ],
+    [
+     "15",
+     "17",
+     "recommended",
+     "Gap backlog with owners and due dates."
+    ],
+    [
+     "16",
+     "17",
+     "recommended",
+     "Missed SLOs and budget burn per owner."
+    ],
+    [
+     "01",
+     "02",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "02",
+     "03",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "03",
+     "04",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "04",
+     "05",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "05",
+     "06",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "06",
+     "07",
+     "order",
+     "Track A is built in order."
+    ],
+    [
+     "07",
+     "08",
+     "order",
+     "Track A is built in order."
+    ]
+   ]
   },
   {
    "id": "ticketdrop",
@@ -317,7 +517,15 @@
    ],
    "repo_labels": {
     "ticketdrop-gitops": "gitops"
-   }
+   },
+   "vines": [
+    {
+     "name": "GitOps repo",
+     "short": "GO",
+     "url": "https://github.com/kingswanzy2020/ticketdrop-gitops",
+     "why": "The release workflow bumps the services' EKS image tags in the GitOps repo through a pull request, and Argo CD deploys them from there."
+    }
+   ]
   },
   {
    "id": "fastapi",

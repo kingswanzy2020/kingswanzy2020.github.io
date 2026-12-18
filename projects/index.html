@@ -220,6 +220,16 @@ function setCiMode(on){
         if(on){m.material.color.copy(c).multiplyScalar(s==='none'||s==='unknown'?0.45:0.8);m.material.emissive.copy(c)}else{m.material.color.copy(m.userData.orig);m.material.emissive.copy(m.userData.origE)}})});}
 }
 
+// ---------- vines: links between projects ----------
+const VINE={required:{c:'#ffd166',o:.8,r:.035},recommended:{c:'#9bf6ff',o:.6,r:.03},optional:{c:'#c9b8ff',o:.38,r:.025},order:{c:'#ffffff',o:.16,r:.018},repo:{c:'#ffffff',o:.7,r:.04}};
+const vines=[];
+function addVine(A,B,kind,pid,color){
+  const k=VINE[kind]||VINE.optional,mid=A.clone().lerp(B,.5);mid.y+=0.6+A.distanceTo(B)*0.12;
+  const mat=new THREE.MeshBasicMaterial({color:color||k.c,transparent:true,opacity:k.o,blending:THREE.AdditiveBlending,depthWrite:false});
+  const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([A,mid,B]),40,k.r,6,false),mat);
+  scene.add(m);vines.push({m,base:k.o,pid});
+}
+
 // ---------- trunk ----------
 tube([new THREE.Vector3(0,-0.2,0),new THREE.Vector3(0.25,2,0.1),new THREE.Vector3(-0.15,4.2,0),new THREE.Vector3(0,6.6,0)],1.05,0.45,bark);
 // roots
@@ -250,7 +260,7 @@ for(const p of D.projects){
   const main=canopy(end.clone().add(new THREE.Vector3(0,L.size*0.35,0)),L.size,p.color,p.id,p.id==='sre'?12:9,p.status==='hold'?0.08:0.2);
   const lab=pill(p,p.id==='sre'||p.id==='ticketdrop'?'big':'');
   lab.position.copy(end).add(new THREE.Vector3(0,L.size*1.25+0.4,0));scene.add(lab);
-  const rec={p,end,size:L.size,canopies:[main],bLabels:[],lab,halos:[]};
+  const rec={p,end,size:L.size,canopies:[main],bLabels:[],lab,halos:[],budPos:{}};
   addHalo(rec,main.position,L.size*4.2,p.ci.state);
   // twigs: git branches (or tracks / folders)
   let twigs;
@@ -277,16 +287,27 @@ for(const p of D.projects){
           const out=at.clone().add(new THREE.Vector3(Math.cos(a)*0.55,0.45,Math.sin(a)*0.55));
           tube([at,at.clone().lerp(out,.5).add(new THREE.Vector3(0,.15,0)),out],0.05,0.025,bark);
           const sp=canopy(out,0.32,p.color,p.id,3,0.75);sp.userData.ci=(it.ci==='pass'||it.ci==='fail')?it.ci:null;rec.canopies.push(sp);
-          if(it.ci==='pass'||it.ci==='fail')addHalo(rec,out,1.3,it.ci);
+          if(it.ci==='pass'||it.ci==='fail')addHalo(rec,out,1.3,it.ci);rec.budPos[it.n.slice(0,2)]=out;
           const f=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,12),new THREE.MeshBasicMaterial({color:0xffffff}));f.position.copy(out);scene.add(f);fruits.push(f);
         }else{
           const b=new THREE.Mesh(new THREE.SphereGeometry(0.12,10,10),new THREE.MeshStandardMaterial({color:0x8a93a6,roughness:.85,flatShading:true}));
-          b.position.copy(at);b.castShadow=true;scene.add(b);
+          b.position.copy(at);b.castShadow=true;scene.add(b);rec.budPos[it.n.slice(0,2)]=at;
         }});
     }
     const bl=branchLabel(t[1]==='folder'?`${t[0]} · ${t[2]}`:t[1]==='track'?`${t[0]} · ${t[3].filter(i=>i.state==='started').length} of ${t[2]} started`:t[0],t[1],p.color);
     bl.position.copy(tip).add(new THREE.Vector3(0,sz+0.35,0));scene.add(bl);rec.bLabels.push(bl);
   });
+  // linked repos: a small canopy joined to the project by a glowing vine
+  (p.vines||[]).forEach((v,i)=>{
+    const base=curve.getPointAt(0.82),a=L.a+(i%2?-1:1)*0.9;
+    const pos=base.clone().add(new THREE.Vector3(Math.cos(a)*2.4,1.1,Math.sin(a)*2.4));
+    tube([base,base.clone().lerp(pos,.5).add(new THREE.Vector3(0,.3,0)),pos],0.11,0.05,bark);
+    const sc=canopy(pos.clone().add(new THREE.Vector3(0,0.35,0)),0.7,p.color,p.id,4,0.4);rec.canopies.push(sc);
+    addVine(main.position.clone(),sc.position.clone(),'repo',p.id,p.color);
+    const bl=branchLabel(v.name,'merged',p.color);bl.position.copy(sc.position).add(new THREE.Vector3(0,1.05,0));scene.add(bl);rec.bLabels.push(bl);
+  });
+  // links between planned builds, as the roadmap states them
+  (p.deps||[]).forEach(([a,b,kind])=>{const A=rec.budPos[a],B=rec.budPos[b];if(A&&B)addVine(A,B,kind,p.id)});
   P[p.id]=rec;
 }
 
@@ -337,6 +358,9 @@ function panelFor(id){
   if(p.tracks){const all=p.tracks.flatMap(t=>t.items.map(itemOf)),on=all.filter(i=>i.state==='started').length;
     extra+=`<h3>The ${all.length} builds</h3><p class="note">${on} of ${all.length} started. A grey bud sprouts into a glowing branch once a build has its first commit.</p>`+p.tracks.map(t=>`<div class="track">${esc(t.name)}</div><ul class="l">${t.items.map(itemOf).map(i=>i.state==='started'?`<li><span class="tag o">Started</span><span style="flex:1">${esc(i.n)}</span><em>${esc(i.commits)} ${i.commits==1?'commit':'commits'}${i.last?' · '+esc(i.last):''}</em>${i.ci&&D.cistates[i.ci]?`<span class="dot" title="${esc(D.cistates[i.ci].label)}" style="--s:${D.cistates[i.ci].c}"></span>`:''}</li>`:`<li><span class="tag g">Not started</span>${esc(i.n)}</li>`).join('')}</ul>`).join('')+(p.short_path?`<p class="note">${esc(p.short_path)}</p>`:'');}
   if(p.folders)extra+=`<h3>Folders</h3><ul class="l">${p.folders.map(f=>`<li><em>${f[1]} ${f[1]>1?'projects':'project'}</em>${esc(f[0])}</li>`).join('')}</ul>`;
+  if(p.deps){const lab={required:'Required',recommended:'Recommended',optional:'Optional'};const nm=n=>{const it=p.tracks.flatMap(t=>t.items.map(itemOf)).find(i=>i.n.startsWith(n));return it?it.n:n};
+    extra+=`<h3>How the builds connect</h3><p class="note" style="margin-top:0">From the roadmap's project map. Glowing vines join them on the tree: gold is required, blue recommended, violet optional, and a faint white thread marks Track A's order.</p><ul class="l">${p.deps.filter(d=>d[2]!=='order').map(d=>`<li><span class="tag ${d[2]==='required'?'o':d[2]==='recommended'?'m':'p'}">${lab[d[2]]}</span><span style="flex:1"><b>${esc(nm(d[0]))}</b> → <b>${esc(nm(d[1]))}</b><br><span class="note" style="margin:0">${esc(d[3])}</span></span></li>`).join('')}</ul>`}
+  if(p.vines)extra+=`<h3>Linked repos</h3><ul class="l">${p.vines.map(v=>`<li><span style="flex:1"><b><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.name)}</a></b><br><span class="note" style="margin:0">${esc(v.why)}</span></span></li>`).join('')}</ul>`;
   const br=`<h3>Branches</h3><ul class="l">${p.branches.map(b=>`<li><span class="tag ${b[1]==='open'?'o':'m'}">${b[1]==='open'?'Not merged':'Merged'}</span><span style="flex:1">${esc(b[0])}</span>${b[2]?`<span class="dot" title="${esc(D.cistates[b[2]].label)}" style="--s:${D.cistates[b[2]].c}"></span>`:''}</li>`).join('')}</ul>`;
   const c=p.ci,cs=D.cistates[c.state];
   const ciHtml=`<h3>Pipeline</h3><span class="status" style="--s:${cs.c}">${esc(c.summary)}</span>
@@ -395,7 +419,8 @@ renderer.setAnimationLoop(now=>{
   if(!calm){for(let i=0;i<FN;i++){const s=fseed[i];const a=s[0]+t*0.12*s[3];fp.set([Math.cos(a)*s[1]+Math.sin(t*s[3]+i)*0.6,s[2]+Math.sin(t*0.8*s[3]+i)*0.8,Math.sin(a)*s[1]+Math.cos(t*0.7+i)*0.6],i*3)}fg.attributes.position.needsUpdate=true;
     fruits.forEach((f,i)=>f.scale.setScalar(1+Math.sin(t*2+i)*0.18));
     halos.forEach((h,i)=>{const k=h.userData.state==='fail'?3.2:1.4;const s=h.userData.base*(1+Math.sin(t*k+i)*0.08);h.scale.set(s,s,1);h.material.opacity=(ciMode?.85:.45)+Math.sin(t*k+i)*0.12});
-    for(const k in P)P[k].canopies[0].rotation.y=Math.sin(t*0.4+k.length)*0.04;}
+    for(const k in P)P[k].canopies[0].rotation.y=Math.sin(t*0.4+k.length)*0.04;
+    vines.forEach((v,i)=>{v.m.material.opacity=Math.min(1,v.base*(focused===v.pid?1.7:1)*(0.8+0.2*Math.sin(t*1.6+i)))});}
   else if(t<0.1){for(let i=0;i<FN;i++){const s=fseed[i];fp.set([Math.cos(s[0])*s[1],s[2],Math.sin(s[0])*s[1]],i*3)}fg.attributes.position.needsUpdate=true}
   controls.update();renderer.render(scene,camera);labels.render(scene,camera);
 });
