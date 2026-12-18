@@ -280,10 +280,10 @@ def landing(cat, ordered):
 
     <section id="about" class="about" aria-label="About">
       <h2 class="sec-h only-mobile">About</h2>
-      <p>&#128075; Hi, I'm Ahmed &mdash; a DevOps and platform engineer based in Daejeon, South Korea. Here's one result I measured: in my <a href="gitops-5g-core/">GitOps 5G core lab</a>, a new network slice went from a two-line Git commit to synced in about two minutes. Right now I'm freelancing, taking on <strong>SRE, platform and DevOps-AI</strong> work: Kubernetes clusters, GitOps and Terraform pipelines on AWS, observability, and tooling that lets an LLM help during an incident without being trusted blindly.</p>
+      <p>&#128075; Hi, I'm Ahmed &mdash; a DevOps and platform engineer based in Daejeon, South Korea. Here's one result I measured: in my <a href="gitops-5g-core/">GitOps 5G core lab</a>, a new network slice went from a two-line Git commit to synced in about two minutes. I work on <strong>SRE, platform and DevOps-AI</strong> problems: Kubernetes clusters, GitOps and Terraform pipelines on AWS, observability, and tooling that lets an LLM help during an incident without being trusted blindly.</p>
       <p>I came to this through networks. My first engineering job was keeping production network infrastructure up for enterprise clients in Ghana &mdash; releases, on-call and root-cause analysis, before I knew to call it SRE. After that I spent a year as a software developer at Luxstek, building client apps in a small team, which is where I learned to live in a shared codebase. Then I moved to Korea for an MSc in telecommunications and spent two years as a research assistant in a radar-sensing lab, where debugging RF hardware one layer at a time turned out to be excellent practice for debugging distributed systems.</p>
       <p>I'm a <a href="{CERTS[0]['url']}">Certified Kubernetes Administrator</a> and an <a href="{CERTS[1]['url']}">AWS Solutions Architect &ndash; Associate</a>. Every project on this page is written up the same way: what I built, what I <em>measured</em>, what I only <em>observed</em>, what holds only <em>by design</em> &mdash; and what broke. I'd rather show you the 403s than pretend they didn't happen.</p>
-      <p>I'm open to freelance engagements and full-time roles, remote or with relocation.</p>
+      <p>I'm open to full-time roles, remote or with relocation.</p>
     </section>
 
     <section id="experience" aria-label="Experience">
