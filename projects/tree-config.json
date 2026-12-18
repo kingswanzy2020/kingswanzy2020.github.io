@@ -725,40 +725,6 @@
    "sub": "33 projects · 8 folders",
    "dates": "Feb to Oct 2026",
    "lead": "Your main portfolio repo: 33 write-ups across AWS, Kubernetes, CI/CD, AI DevOps, infrastructure as code, observability and networking.",
-   "folders": [
-    [
-     "aws",
-     9
-    ],
-    [
-     "kubernetes",
-     8
-    ],
-    [
-     "ai-devops",
-     5
-    ],
-    [
-     "ci-cd",
-     5
-    ],
-    [
-     "infrastructure-as-code",
-     2
-    ],
-    [
-     "observability",
-     2
-    ],
-    [
-     "networking",
-     1
-    ],
-    [
-     "drafts",
-     1
-    ]
-   ],
    "links": [
     [
      "Repo",
@@ -770,12 +736,14 @@
    ],
    "figs": [
     {
-     "v": "33",
-     "l": "projects"
+     "m": "projects",
+     "one": "project",
+     "many": "projects"
     },
     {
-     "v": "8",
-     "l": "folders"
+     "m": "folders",
+     "one": "folder",
+     "many": "folders"
     },
     {
      "m": "commits",
@@ -786,7 +754,8 @@
    "ci_none": {
     "summary": "No pipeline",
     "note": "A write-up repo with no workflows."
-   }
+   },
+   "folders_from_tree": true
   }
  ],
  "bushes": [

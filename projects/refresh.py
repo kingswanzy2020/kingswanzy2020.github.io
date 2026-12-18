@@ -135,13 +135,36 @@ class Repo:
         return None
 
 
+def folder_tree(o, r, branch):
+    """Each top-level folder and the projects inside it, with the number of
+    files in each project's folder (write-up, screenshots, evidence)."""
+    tree = get(f"/repos/{o}/{r}/git/trees/{quote(branch, safe='')}", dict(recursive=1))
+    if tree.get("truncated"):
+        raise RuntimeError("tree listing truncated")
+    counts = {}
+    for e in tree["tree"]:
+        parts = e["path"].split("/")
+        if e["type"] != "blob" or len(parts) < 3 or parts[0].startswith("."):
+            continue
+        counts.setdefault(parts[0], {}).setdefault(parts[1], 0)
+        counts[parts[0]][parts[1]] += 1
+    folders = [{"name": f, "projects": sorted(([n, c] for n, c in ps.items()), key=lambda x: (-x[1], x[0]))}
+               for f, ps in counts.items()]
+    folders.sort(key=lambda f: (-len(f["projects"]), f["name"]))
+    return folders
+
+
 def project_entry(cfg, p, old, repos):
     live = [repos[n] for n in p["repos"] if n in repos]
     if not live:
         return None
     labels = p.get("repo_labels", {})
-    q = {k: v for k, v in p.items() if k not in ("repos", "repo_labels", "figs", "ci_none", "tracks")}
+    q = {k: v for k, v in p.items() if k not in ("repos", "repo_labels", "figs", "ci_none", "tracks", "folders_from_tree")}
     main = live[0]
+    if p.get("folders_from_tree"):
+        q["folders"] = folder_tree(main.o, main.n, main.db)
+        nproj = sum(len(f["projects"]) for f in q["folders"])
+        q["sub"] = f"{nproj} projects \u00b7 {len(q['folders'])} folders"
     # branches
     branches = []
     for rp in live:
@@ -167,6 +190,8 @@ def project_entry(cfg, p, old, repos):
         "prs_merged": sum(len(rp.merged_prs) for rp in live),
         "open_branches": sum(1 for b in branches if b[1] == "open"),
         "branches": len(branches),
+        "projects": sum(len(f["projects"]) for f in q.get("folders", [])),
+        "folders": len(q.get("folders", [])),
     }
     figs = []
     for f in p["figs"]:

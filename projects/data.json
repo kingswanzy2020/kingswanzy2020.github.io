@@ -963,38 +963,178 @@
    "dates": "Feb to Oct 2026",
    "lead": "Your main portfolio repo: 33 write-ups across AWS, Kubernetes, CI/CD, AI DevOps, infrastructure as code, observability and networking.",
    "folders": [
-    [
-     "aws",
-     9
-    ],
-    [
-     "kubernetes",
-     8
-    ],
-    [
-     "ai-devops",
-     5
-    ],
-    [
-     "ci-cd",
-     5
-    ],
-    [
-     "infrastructure-as-code",
-     2
-    ],
-    [
-     "observability",
-     2
-    ],
-    [
-     "networking",
-     1
-    ],
-    [
-     "drafts",
-     1
-    ]
+    {
+     "name": "aws",
+     "projects": [
+      [
+       "serverless-lead-capture",
+       40
+      ],
+      [
+       "cross-account-ecr-deployment",
+       23
+      ],
+      [
+       "iam-cloud-security",
+       14
+      ],
+      [
+       "three-tier-web-architecture",
+       12
+      ],
+      [
+       "iam-boundary-proof",
+       10
+      ],
+      [
+       "docker-elastic-beanstalk",
+       9
+      ],
+      [
+       "s3-static-website",
+       6
+      ],
+      [
+       "aurora-database-ec2",
+       4
+      ],
+      [
+       "aurora-web-app",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "kubernetes",
+     "projects": [
+      [
+       "fastapi-react-project",
+       97
+      ],
+      [
+       "production-app-eks",
+       20
+      ],
+      [
+       "gitops-5g-core",
+       12
+      ],
+      [
+       "devops-pipeline",
+       10
+      ],
+      [
+       "launch-kubernetes-cluster",
+       7
+      ],
+      [
+       "kubernetes-deployment",
+       6
+      ],
+      [
+       "gitops-argocd-pipeline",
+       5
+      ],
+      [
+       "helm-cicd-monitoring",
+       5
+      ]
+     ]
+    },
+    {
+     "name": "ai-devops",
+     "projects": [
+      [
+       "rag-api-kubernetes",
+       31
+      ],
+      [
+       "rag-api-docker",
+       19
+      ],
+      [
+       "rag-api-fastapi",
+       13
+      ],
+      [
+       "ai-log-analysis-incident-response",
+       7
+      ],
+      [
+       "ai-security-scanner",
+       3
+      ]
+     ]
+    },
+    {
+     "name": "ci-cd",
+     "projects": [
+      [
+       "aws-devops-cicd-challenge",
+       98
+      ],
+      [
+       "github-actions-ai-workflow",
+       14
+      ],
+      [
+       "github-actions-automated-testing",
+       13
+      ],
+      [
+       "ai-pr-review-gemini",
+       4
+      ],
+      [
+       "jenkins-sonarqube-pipeline",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "infrastructure-as-code",
+     "projects": [
+      [
+       "enterprise-terraform-gitops",
+       4
+      ],
+      [
+       "terraform-s3-buckets",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "observability",
+     "projects": [
+      [
+       "delivery-scoreboard",
+       9
+      ],
+      [
+       "grafana-mcp-dashboards",
+       4
+      ]
+     ]
+    },
+    {
+     "name": "drafts",
+     "projects": [
+      [
+       "quicksight-data-visualization",
+       3
+      ]
+     ]
+    },
+    {
+     "name": "networking",
+     "projects": [
+      [
+       "nginx-traffic-gateway",
+       9
+      ]
+     ]
+    }
    ],
    "links": [
     [
