@@ -139,10 +139,6 @@ ICON = {
 }
 
 EXPERIENCE = [
-    dict(when="2025 &mdash; Now", title="Freelance DevOps, Platform &amp; SRE Engineer", co="Independent",
-         sub="Remote &middot; Daejeon, South Korea",
-         body="<p>Taking on SRE, platform and DevOps-AI work: Kubernetes platforms and GitOps delivery, Terraform on AWS, observability with Prometheus and Grafana, and LLM-assisted tooling for incident response and code review. Alongside client work I build in public &mdash; every project in the archive below is written up with what I measured, what I only observed, and what broke.</p>",
-         tags=["Kubernetes", "ArgoCD", "Terraform", "AWS", "Prometheus", "Python"]),
     dict(when="2023 &mdash; 2025", title="Graduate Research Assistant", co="Hanbat National University",
          sub="Intelligent Antenna &amp; Radar Sensing Lab &middot; Daejeon, South Korea",
          body="<ul><li>Designed and optimised complex telecommunications systems with systematic, data-driven methods.</li><li>Diagnosed failures across RF hardware, instrumentation and software toolchains &mdash; isolating one layer at a time, the same method I use on distributed systems.</li><li>Worked with international, multidisciplinary teams across time zones; wrote the documentation and presented findings to faculty and external stakeholders.</li></ul>",
@@ -257,7 +253,7 @@ def landing(cat, ordered):
       <h1>Ahmed Tetteh</h1>
       <p class="role">DevOps, Platform &amp; SRE Engineer</p>
       <p class="tag">I build infrastructure that's automated, observable and secure by default &mdash; and I write down what I actually proved.</p>
-      <span class="pill-status"><i aria-hidden="true"></i>Freelancing &middot; open to roles</span>
+      <span class="pill-status"><i aria-hidden="true"></i>Open to roles</span>
       <div class="meta"><span>Daejeon, South Korea</span><span>Remote or relocation</span><span>CKA &middot; AWS SAA</span></div>
       <a class="btn" href="projects/" style="margin-top:18px">See my projects <span aria-hidden="true">&rarr;</span></a>
       <nav class="toc" aria-label="Sections">
@@ -340,7 +336,7 @@ def landing(cat, ordered):
       <a class="btn" href="mailto:kingsleyswanzy@gmail.com">kingsleyswanzy@gmail.com</a>
     </section>
 
-    <p class="foot">Hand-written HTML and CSS, hosted on GitHub Pages &mdash; no JavaScript, no framework, no build step for the pages themselves. Layout inspired by <a href="https://brittanychiang.com">Brittany Chiang</a>.</p>
+    <p class="foot">Hand-written HTML and CSS, hosted on GitHub Pages, with no framework and no build step for the pages themselves. The only JavaScript is on the 3D project tree. Layout inspired by <a href="https://brittanychiang.com">Brittany Chiang</a>.</p>
   </main>
 
 </div>
