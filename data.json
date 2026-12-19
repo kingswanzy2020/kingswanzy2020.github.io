@@ -478,74 +478,33 @@
      "main",
      "merged",
      "pass"
-    ],
-    [
-     "phase-6-step-5-live-change",
-     "open",
-     "pass"
-    ],
-    [
-     "gitops: phase-6-eks-values",
-     "merged"
-    ],
-    [
-     "phase-6-bump-test",
-     "merged"
-    ],
-    [
-     "phase-6-release-flow-note",
-     "merged"
-    ],
-    [
-     "phase-6-release-workflow",
-     "merged"
-    ],
-    [
-     "phase-6-step-1-evidence",
-     "merged"
-    ],
-    [
-     "phase-6-step-2-evidence",
-     "merged"
-    ],
-    [
-     "phase-6-tag-bump",
-     "merged"
-    ],
-    [
-     "phase-6-workbook",
-     "merged"
-    ],
-    [
-     "workbook-runbook-links",
-     "merged"
     ]
    ],
    "commits": [
     [
      "19 Dec",
-     "Gitops: Merge pull request #18 from kingswanzy2020/phase-6-step-5-letsencrypt"
+     "Merge pull request #53 from kingswanzy2020/workbook-phase-6-done"
     ],
     [
      "19 Dec",
-     "Gitops: Phase 6 step 5: the production issuer for the exit run"
+     "Workbook: Phase 6 finished on 19 December"
     ],
     [
-     "17 Dec",
-     "Merge pull request #50 from kingswanzy2020/phase-6-step-4-evidence"
+     "19 Dec",
+     "Merge pull request #52 from kingswanzy2020/phase-6-exit-run"
     ],
     [
-     "17 Dec",
-     "Phase 6 step 4: evidence, two troubleshooting entries and guide fixes"
+     "19 Dec",
+     "Gitops: Merge pull request #20 from kingswanzy2020/phase-6-step-5-staging-back"
     ]
    ],
    "figs": [
     [
-     "183",
+     "193",
      "commits"
     ],
     [
-     "62",
+     "67",
      "PRs merged"
     ],
     [
@@ -558,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "gitops ci #38",
+      "ci #110",
       "main",
       "pass",
       "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50459147636"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50488009266"
      ],
      [
-      "ci #105",
-      "phase-6-step-5-live-change",
-      "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50458816023"
-     ],
-     [
-      "gitops ci #37",
-      "phase-6-step-5-letsencrypt",
-      "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50458809897"
-     ],
-     [
-      "release #12",
+      "release #15",
       "main",
       "pass",
-      "17 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50116212546"
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50488009258"
+     ],
+     [
+      "ci #109",
+      "workbook-phase-6-done",
+      "pass",
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50487868899"
+     ],
+     [
+      "release #14",
+      "main",
+      "pass",
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50485235453"
      ],
      [
       "ci #96",
@@ -1265,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "19 Dec 2026, 07:57 UTC, from git history and GitHub Actions"
+ "snapshot": "19 Dec 2026, 14:13 UTC, from git history and GitHub Actions"
 }
