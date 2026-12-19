@@ -480,6 +480,11 @@
      "pass"
     ],
     [
+     "phase-6-step-5-live-change",
+     "open",
+     "pass"
+    ],
+    [
      "gitops: phase-6-eks-values",
      "merged"
     ],
@@ -518,29 +523,29 @@
    ],
    "commits": [
     [
+     "19 Dec",
+     "Gitops: Merge pull request #18 from kingswanzy2020/phase-6-step-5-letsencrypt"
+    ],
+    [
+     "19 Dec",
+     "Gitops: Phase 6 step 5: the production issuer for the exit run"
+    ],
+    [
      "17 Dec",
      "Merge pull request #50 from kingswanzy2020/phase-6-step-4-evidence"
     ],
     [
      "17 Dec",
      "Phase 6 step 4: evidence, two troubleshooting entries and guide fixes"
-    ],
-    [
-     "17 Dec",
-     "Gitops: Merge pull request #17 from kingswanzy2020/phase-6-web-gateway-eks"
-    ],
-    [
-     "17 Dec",
-     "Gitops: Phase 6 step 4: web's route on shop.kahmedt.com, gateway private on EKS"
     ]
    ],
    "figs": [
     [
-     "181",
+     "183",
      "commits"
     ],
     [
-     "61",
+     "62",
      "PRs merged"
     ],
     [
@@ -553,32 +558,32 @@
     "summary": "Passing on main",
     "runs": [
      [
+      "gitops ci #38",
+      "main",
+      "pass",
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50459147636"
+     ],
+     [
+      "ci #105",
+      "phase-6-step-5-live-change",
+      "pass",
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50458816023"
+     ],
+     [
+      "gitops ci #37",
+      "phase-6-step-5-letsencrypt",
+      "pass",
+      "19 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50458809897"
+     ],
+     [
       "release #12",
       "main",
       "pass",
       "17 Dec",
       "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50116212546"
-     ],
-     [
-      "ci #104",
-      "main",
-      "pass",
-      "17 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50116211670"
-     ],
-     [
-      "ci #103",
-      "phase-6-step-4-evidence",
-      "pass",
-      "17 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50115846662"
-     ],
-     [
-      "gitops ci #36",
-      "main",
-      "pass",
-      "17 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50059114006"
      ],
      [
       "ci #96",
@@ -1260,5 +1265,5 @@
    }
   }
  ],
- "snapshot": "18 Dec 2026, 22:00 UTC, from git history and GitHub Actions"
+ "snapshot": "19 Dec 2026, 07:57 UTC, from git history and GitHub Actions"
 }
