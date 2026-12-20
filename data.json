@@ -482,29 +482,29 @@
    ],
    "commits": [
     [
-     "19 Dec",
-     "Merge pull request #53 from kingswanzy2020/workbook-phase-6-done"
+     "20 Dec",
+     "Merge pull request #55 from kingswanzy2020/phase-7-step-1-brief"
     ],
     [
-     "19 Dec",
-     "Workbook: Phase 6 finished on 19 December"
+     "20 Dec",
+     "Gitops: Merge pull request #21 from kingswanzy2020/phase-7-prometheus"
     ],
     [
-     "19 Dec",
-     "Merge pull request #52 from kingswanzy2020/phase-6-exit-run"
+     "20 Dec",
+     "Workbook: Phase 7 step 1 brief, and the journal's first note"
     ],
     [
-     "19 Dec",
-     "Gitops: Merge pull request #20 from kingswanzy2020/phase-6-step-5-staging-back"
+     "20 Dec",
+     "Gitops: Phase 7 step 1: kube-prometheus-stack, and a ServiceMonitor per service"
     ]
    ],
    "figs": [
     [
-     "193",
+     "199",
      "commits"
     ],
     [
-     "67",
+     "70",
      "PRs merged"
     ],
     [
@@ -517,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "ci #110",
+      "release #17",
       "main",
       "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50488009266"
+      "20 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50667629010"
      ],
      [
-      "release #15",
+      "ci #114",
       "main",
       "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50488009258"
+      "20 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50667628984"
      ],
      [
-      "ci #109",
-      "workbook-phase-6-done",
-      "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50487868899"
-     ],
-     [
-      "release #14",
+      "gitops ci #45",
       "main",
       "pass",
-      "19 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50485235453"
+      "20 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50667470458"
+     ],
+     [
+      "ci #113",
+      "phase-7-step-1-brief",
+      "pass",
+      "20 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50667469631"
      ],
      [
       "ci #96",
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "19 Dec 2026, 14:13 UTC, from git history and GitHub Actions"
+ "snapshot": "20 Dec 2026, 22:25 UTC, from git history and GitHub Actions"
 }
