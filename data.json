@@ -483,28 +483,28 @@
    "commits": [
     [
      "21 Dec",
-     "Gitops: Merge pull request #22 from kingswanzy2020/release/d41334e"
+     "Merge pull request #59 from kingswanzy2020/aws-down-prometheus-finalizer"
     ],
     [
      "21 Dec",
-     "Gitops: Release d41334e: catalog fulfillment gateway inventory notifications orders payments scheduler web"
+     "aws-down: delete Prometheus while its operator runs (TROUBLESHOOTING 33)"
     ],
     [
-     "20 Dec",
-     "Merge pull request #55 from kingswanzy2020/phase-7-step-1-brief"
+     "21 Dec",
+     "Merge pull request #58 from kingswanzy2020/phase-7-step-1-captures"
     ],
     [
-     "20 Dec",
-     "Gitops: Merge pull request #21 from kingswanzy2020/phase-7-prometheus"
+     "21 Dec",
+     "Phase 7 step 1: every service's target up, and a Copy + save for it"
     ]
    ],
    "figs": [
     [
-     "201",
+     "211",
      "commits"
     ],
     [
-     "71",
+     "76",
      "PRs merged"
     ],
     [
@@ -517,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "gitops ci #47",
+      "release #22",
       "main",
       "pass",
       "21 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50735089660"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50862833905"
      ],
      [
-      "gitops ci #46",
-      "release/d41334e",
-      "pass",
-      "21 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/50734558234"
-     ],
-     [
-      "ci #115",
+      "ci #124",
       "main",
       "pass",
       "21 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50734223468"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50862833882"
      ],
      [
-      "release #18",
+      "ci #123",
+      "aws-down-prometheus-finalizer",
+      "pass",
+      "21 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50862595336"
+     ],
+     [
+      "ci #122",
       "main",
       "pass",
       "21 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50734223463"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/50839309558"
      ],
      [
       "ci #96",
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "21 Dec 2026, 08:56 UTC, from git history and GitHub Actions"
+ "snapshot": "21 Dec 2026, 18:59 UTC, from git history and GitHub Actions"
 }
