@@ -483,28 +483,28 @@
    "commits": [
     [
      "24 Dec",
-     "Merge pull request #63 from kingswanzy2020/troubleshooting-35-outcome"
+     "Merge pull request #65 from kingswanzy2020/workbook-what-limits-a-node"
     ],
     [
      "24 Dec",
-     "TROUBLESHOOTING 35: what let Postgres in on the day"
+     "Workbook: what limits a node at 110 pods, and what Karpenter's nodes are for"
     ],
     [
      "24 Dec",
-     "Merge pull request #62 from kingswanzy2020/monitoring-requests-postgres-priority"
+     "Merge pull request #64 from kingswanzy2020/prefix-delegation"
     ],
     [
      "24 Dec",
-     "Gitops: Merge pull request #26 from kingswanzy2020/monitoring-requests-postgres-priority"
+     "Evidence: aws-down with Karpenter nodes running"
     ]
    ],
    "figs": [
     [
-     "225",
+     "232",
      "commits"
     ],
     [
-     "83",
+     "86",
      "PRs merged"
     ],
     [
@@ -517,39 +517,39 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "ci #132",
+      "ci #137",
       "main",
       "pass",
       "24 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490857189"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51504459792"
      ],
      [
-      "release #26",
+      "release #28",
       "main",
       "pass",
       "24 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490857177"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51504459702"
      ],
      [
-      "ci #131",
-      "troubleshooting-35-outcome",
+      "ci #136",
+      "workbook-what-limits-a-node",
       "pass",
       "24 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490530784"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51504251183"
      ],
      [
-      "release #25",
+      "ci #135",
       "main",
       "pass",
       "24 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51487613564"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51500643241"
      ],
      [
-      "ci #96",
-      "workbook-runbook-links",
+      "gitops ci #4",
+      "proof/broken-chart",
       "fail",
-      "11 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/48725887757"
+      "19 Nov",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/44541631807"
      ]
     ],
     "note": ""
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "24 Dec 2026, 03:17 UTC, from git history and GitHub Actions"
+ "snapshot": "24 Dec 2026, 10:39 UTC, from git history and GitHub Actions"
 }
