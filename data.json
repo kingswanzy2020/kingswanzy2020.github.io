@@ -482,29 +482,29 @@
    ],
    "commits": [
     [
-     "23 Dec",
-     "Merge pull request #60 from kingswanzy2020/phase-7-step-2-dashboards"
+     "24 Dec",
+     "Merge pull request #63 from kingswanzy2020/troubleshooting-35-outcome"
     ],
     [
-     "23 Dec",
-     "Gitops: Merge pull request #24 from kingswanzy2020/phase-7-step-2-dashboards"
+     "24 Dec",
+     "TROUBLESHOOTING 35: what let Postgres in on the day"
     ],
     [
-     "23 Dec",
-     "Phase 7 step 2: YACE's role, DECISIONS 85, and the step in the workbook"
+     "24 Dec",
+     "Merge pull request #62 from kingswanzy2020/monitoring-requests-postgres-priority"
     ],
     [
-     "23 Dec",
-     "Gitops: Phase 7 step 2: dashboards as code, and YACE for the queues"
+     "24 Dec",
+     "Gitops: Merge pull request #26 from kingswanzy2020/monitoring-requests-postgres-priority"
     ]
    ],
    "figs": [
     [
-     "215",
+     "225",
      "commits"
     ],
     [
-     "78",
+     "83",
      "PRs merged"
     ],
     [
@@ -517,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "release #23",
+      "ci #132",
       "main",
       "pass",
-      "23 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51217490956"
+      "24 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490857189"
      ],
      [
-      "ci #126",
+      "release #26",
       "main",
       "pass",
-      "23 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51217490698"
+      "24 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490857177"
      ],
      [
-      "gitops ci #51",
+      "ci #131",
+      "troubleshooting-35-outcome",
+      "pass",
+      "24 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51490530784"
+     ],
+     [
+      "release #25",
       "main",
       "pass",
-      "23 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/51217472684"
-     ],
-     [
-      "ci #125",
-      "phase-7-step-2-dashboards",
-      "pass",
-      "23 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51216792689"
+      "24 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51487613564"
      ],
      [
       "ci #96",
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "23 Dec 2026, 02:23 UTC, from git history and GitHub Actions"
+ "snapshot": "24 Dec 2026, 03:17 UTC, from git history and GitHub Actions"
 }
