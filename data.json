@@ -482,29 +482,29 @@
    ],
    "commits": [
     [
-     "25 Dec",
-     "Merge pull request #68 from kingswanzy2020/workbook-memory-requests"
+     "26 Dec",
+     "Merge pull request #71 from kingswanzy2020/phase-7-step-3-brief"
     ],
     [
-     "25 Dec",
-     "Workbook: memory requests on every pod, what sets Karpenter off, and their capture"
+     "26 Dec",
+     "Workbook: Phase 7 step 3 brief, alerts on the dead-letter queues and queue age"
     ],
     [
-     "25 Dec",
-     "Merge pull request #67 from kingswanzy2020/memory-requests"
+     "26 Dec",
+     "Merge pull request #70 from kingswanzy2020/phase-7-step-2-evidence"
     ],
     [
-     "25 Dec",
-     "Gitops: Merge pull request #28 from kingswanzy2020/memory-requests"
+     "26 Dec",
+     "Phase 7 step 2 evidence: dashboards capture and screenshots; reading the dashboards; TROUBLESHOOTING 36"
     ]
    ],
    "figs": [
     [
-     "240",
+     "248",
      "commits"
     ],
     [
-     "90",
+     "94",
      "PRs merged"
     ],
     [
@@ -517,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "release #31",
+      "release #34",
       "main",
       "pass",
-      "25 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51807869656"
+      "26 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51930496952"
      ],
      [
-      "ci #143",
+      "ci #149",
       "main",
       "pass",
-      "25 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51807869650"
+      "26 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51930496864"
      ],
      [
-      "ci #142",
-      "workbook-memory-requests",
+      "ci #148",
+      "phase-7-step-3-brief",
       "pass",
-      "25 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51807661374"
+      "26 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51930330011"
      ],
      [
-      "release #30",
+      "release #33",
       "main",
       "pass",
-      "25 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51804104854"
+      "26 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51929693369"
      ],
      [
       "gitops ci #4",
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "25 Dec 2026, 17:47 UTC, from git history and GitHub Actions"
+ "snapshot": "26 Dec 2026, 10:00 UTC, from git history and GitHub Actions"
 }
