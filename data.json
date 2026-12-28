@@ -482,29 +482,29 @@
    ],
    "commits": [
     [
-     "26 Dec",
-     "Merge pull request #72 from kingswanzy2020/phase-7-journal-dashboards"
+     "28 Dec",
+     "Merge pull request #74 from kingswanzy2020/workbook-alerts-2"
     ],
     [
-     "26 Dec",
-     "Journal: Phase 7 notes on what the dashboards showed"
+     "28 Dec",
+     "Workbook: step 3 queue-age block uses drop alerts-2"
     ],
     [
-     "26 Dec",
-     "Merge pull request #71 from kingswanzy2020/phase-7-step-3-brief"
+     "28 Dec",
+     "Merge pull request #73 from kingswanzy2020/phase-7-decision-alerts"
     ],
     [
-     "26 Dec",
-     "Workbook: Phase 7 step 3 brief, alerts on the dead-letter queues and queue age"
+     "28 Dec",
+     "Gitops: Merge pull request #30 from kingswanzy2020/phase-7-alerts"
     ]
    ],
    "figs": [
     [
-     "250",
+     "256",
      "commits"
     ],
     [
-     "95",
+     "98",
      "PRs merged"
     ],
     [
@@ -517,32 +517,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "ci #151",
+      "release #37",
       "main",
       "pass",
-      "26 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51963566203"
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231993595"
      ],
      [
-      "release #35",
+      "ci #155",
       "main",
       "pass",
-      "26 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51963566165"
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231993594"
      ],
      [
-      "ci #150",
-      "phase-7-journal-dashboards",
+      "ci #154",
+      "workbook-alerts-2",
       "pass",
-      "26 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51963368862"
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231800923"
      ],
      [
-      "release #34",
+      "release #36",
       "main",
       "pass",
-      "26 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/51930496952"
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52230263152"
      ],
      [
       "gitops ci #4",
@@ -1224,5 +1224,5 @@
    }
   }
  ],
- "snapshot": "26 Dec 2026, 16:27 UTC, from git history and GitHub Actions"
+ "snapshot": "28 Dec 2026, 06:37 UTC, from git history and GitHub Actions"
 }
