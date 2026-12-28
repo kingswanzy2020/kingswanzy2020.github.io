@@ -483,28 +483,28 @@
    "commits": [
     [
      "28 Dec",
-     "Merge pull request #74 from kingswanzy2020/workbook-alerts-2"
+     "Gitops: Merge pull request #32 from kingswanzy2020/release/d8a79b4"
     ],
     [
      "28 Dec",
-     "Workbook: step 3 queue-age block uses drop alerts-2"
+     "Gitops: Release d8a79b4: catalog fulfillment gateway inventory notifications orders payments scheduler web"
     ],
     [
      "28 Dec",
-     "Merge pull request #73 from kingswanzy2020/phase-7-decision-alerts"
+     "Merge pull request #79 from kingswanzy2020/phase-7-tracing"
     ],
     [
      "28 Dec",
-     "Gitops: Merge pull request #30 from kingswanzy2020/phase-7-alerts"
+     "golang.org/x/net v0.64.0: fixes GO-2026-7051"
     ]
    ],
    "figs": [
     [
-     "256",
+     "271",
      "commits"
     ],
     [
-     "98",
+     "105",
      "PRs merged"
     ],
     [
@@ -513,43 +513,36 @@
     ]
    ],
    "ci": {
-    "state": "pass",
-    "summary": "Passing on main",
+    "state": "fail",
+    "summary": "Failing on main",
     "runs": [
      [
-      "release #37",
+      "ci #167",
       "main",
       "pass",
       "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231993595"
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52290099577"
      ],
      [
-      "ci #155",
+      "gitops ci #67",
       "main",
-      "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231993594"
-     ],
-     [
-      "ci #154",
-      "workbook-alerts-2",
-      "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52231800923"
-     ],
-     [
-      "release #36",
-      "main",
-      "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52230263152"
-     ],
-     [
-      "gitops ci #4",
-      "proof/broken-chart",
       "fail",
-      "19 Nov",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/44541631807"
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52261286761"
+     ],
+     [
+      "gitops ci #66",
+      "release/d8a79b4",
+      "pass",
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52260636959"
+     ],
+     [
+      "ci #166",
+      "main",
+      "pass",
+      "28 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52260195852"
      ]
     ],
     "note": ""
@@ -1224,5 +1217,5 @@
    }
   }
  ],
- "snapshot": "28 Dec 2026, 06:37 UTC, from git history and GitHub Actions"
+ "snapshot": "28 Dec 2026, 17:51 UTC, from git history and GitHub Actions"
 }
