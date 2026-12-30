@@ -482,29 +482,29 @@
    ],
    "commits": [
     [
+     "30 Dec",
+     "Gitops: Merge pull request #33 from kingswanzy2020/phase-7-services-tracing"
+    ],
+    [
+     "30 Dec",
+     "Gitops: Services send traces to the collector on EKS"
+    ],
+    [
      "28 Dec",
      "Gitops: Merge pull request #32 from kingswanzy2020/release/d8a79b4"
     ],
     [
      "28 Dec",
      "Gitops: Release d8a79b4: catalog fulfillment gateway inventory notifications orders payments scheduler web"
-    ],
-    [
-     "28 Dec",
-     "Merge pull request #79 from kingswanzy2020/phase-7-tracing"
-    ],
-    [
-     "28 Dec",
-     "golang.org/x/net v0.64.0: fixes GO-2026-7051"
     ]
    ],
    "figs": [
     [
-     "271",
+     "273",
      "commits"
     ],
     [
-     "105",
+     "106",
      "PRs merged"
     ],
     [
@@ -513,9 +513,23 @@
     ]
    ],
    "ci": {
-    "state": "fail",
-    "summary": "Failing on main",
+    "state": "pass",
+    "summary": "Passing on main",
     "runs": [
+     [
+      "gitops ci #69",
+      "main",
+      "pass",
+      "30 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52755736376"
+     ],
+     [
+      "gitops ci #68",
+      "phase-7-services-tracing",
+      "pass",
+      "30 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52754987182"
+     ],
      [
       "ci #167",
       "main",
@@ -529,20 +543,6 @@
       "fail",
       "28 Dec",
       "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52261286761"
-     ],
-     [
-      "gitops ci #66",
-      "release/d8a79b4",
-      "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52260636959"
-     ],
-     [
-      "ci #166",
-      "main",
-      "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52260195852"
      ]
     ],
     "note": ""
@@ -1217,5 +1217,5 @@
    }
   }
  ],
- "snapshot": "28 Dec 2026, 17:51 UTC, from git history and GitHub Actions"
+ "snapshot": "30 Dec 2026, 15:12 UTC, from git history and GitHub Actions"
 }
