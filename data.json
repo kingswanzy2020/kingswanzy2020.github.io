@@ -478,33 +478,41 @@
      "main",
      "merged",
      "pass"
+    ],
+    [
+     "phase-7-metric-missing-alert",
+     "merged"
+    ],
+    [
+     "phase-7-third-alert-workbook",
+     "merged"
     ]
    ],
    "commits": [
     [
-     "30 Dec",
-     "Gitops: Merge pull request #33 from kingswanzy2020/phase-7-services-tracing"
+     "31 Dec",
+     "Merge pull request #87 from kingswanzy2020/phase-7-third-alert-workbook"
     ],
     [
-     "30 Dec",
-     "Gitops: Services send traces to the collector on EKS"
+     "31 Dec",
+     "Runbook: the third alert in 7.3, Phase 7 finished"
     ],
     [
-     "28 Dec",
-     "Gitops: Merge pull request #32 from kingswanzy2020/release/d8a79b4"
+     "31 Dec",
+     "Workbook: the third alert's commands, Phase 7 finished, Phase 8 now; journal: the third alert"
     ],
     [
-     "28 Dec",
-     "Gitops: Release d8a79b4: catalog fulfillment gateway inventory notifications orders payments scheduler web"
+     "31 Dec",
+     "Merge pull request #86 from kingswanzy2020/phase-7-metric-missing-alert"
     ]
    ],
    "figs": [
     [
-     "273",
+     "290",
      "commits"
     ],
     [
-     "106",
+     "114",
      "PRs merged"
     ],
     [
@@ -517,25 +525,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "gitops ci #69",
+      "release #50",
       "main",
       "pass",
-      "30 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52755736376"
+      "31 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936937375"
      ],
      [
-      "gitops ci #68",
-      "phase-7-services-tracing",
-      "pass",
-      "30 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/52754987182"
-     ],
-     [
-      "ci #167",
+      "ci #184",
       "main",
       "pass",
-      "28 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52290099577"
+      "31 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936937322"
+     ],
+     [
+      "ci #183",
+      "phase-7-third-alert-workbook",
+      "pass",
+      "31 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936373702"
+     ],
+     [
+      "ci #182",
+      "phase-7-third-alert-workbook",
+      "pass",
+      "31 Dec",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936081150"
      ],
      [
       "gitops ci #67",
@@ -1217,5 +1232,5 @@
    }
   }
  ],
- "snapshot": "30 Dec 2026, 15:12 UTC, from git history and GitHub Actions"
+ "snapshot": "31 Dec 2026, 10:57 UTC, from git history and GitHub Actions"
 }
