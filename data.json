@@ -480,39 +480,67 @@
      "pass"
     ],
     [
+     "eks-check-retry",
+     "merged"
+    ],
+    [
      "phase-7-metric-missing-alert",
      "merged"
     ],
     [
      "phase-7-third-alert-workbook",
      "merged"
+    ],
+    [
+     "phase-8-drop-evidence",
+     "merged"
+    ],
+    [
+     "phase-8-eks-target",
+     "merged"
+    ],
+    [
+     "phase-8-fis-spot",
+     "merged"
+    ],
+    [
+     "phase-8-step-2",
+     "merged"
+    ],
+    [
+     "phase-8-workbook",
+     "merged"
+    ],
+    [
+     "runbook-k6-results",
+     "merged"
     ]
    ],
    "commits": [
     [
-     "31 Dec",
-     "Merge pull request #87 from kingswanzy2020/phase-7-third-alert-workbook"
+     "1 Jan",
+     "Merge pull request #94 from kingswanzy2020/runbook-k6-results"
     ],
     [
-     "31 Dec",
-     "Runbook: the third alert in 7.3, Phase 7 finished"
+     "1 Jan",
+     "Runbook: how to read the k6 result; 8.1 and 8.2 have run on EKS"
     ],
     [
-     "31 Dec",
-     "Workbook: the third alert's commands, Phase 7 finished, Phase 8 now; journal: the third alert"
+     "1 Jan",
+     "Merge pull request #93 from kingswanzy2020/phase-8-step-2"
     ],
     [
-     "31 Dec",
-     "Merge pull request #86 from kingswanzy2020/phase-7-metric-missing-alert"
+     "1 Jan",
+     "Phase 8 step 2: a node kill, a Spot interruption, and the kill again after the fix"
     ]
    ],
    "figs": [
     [
-     "290",
+     "312",
      "commits"
     ],
     [
-     "114",
+     "123",
      "PRs merged"
     ],
     [
@@ -525,32 +553,32 @@
     "summary": "Passing on main",
     "runs": [
      [
-      "release #50",
+      "ci #200",
       "main",
       "pass",
-      "31 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936937375"
+      "1 Jan",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53157618934"
      ],
      [
-      "ci #184",
+      "release #57",
       "main",
       "pass",
-      "31 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936937322"
+      "1 Jan",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53157618917"
      ],
      [
-      "ci #183",
-      "phase-7-third-alert-workbook",
+      "ci #199",
+      "runbook-k6-results",
       "pass",
-      "31 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936373702"
+      "1 Jan",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53157504524"
      ],
      [
-      "ci #182",
-      "phase-7-third-alert-workbook",
+      "release #56",
+      "main",
       "pass",
-      "31 Dec",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/52936081150"
+      "1 Jan",
+      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53156958295"
      ],
      [
       "gitops ci #67",
@@ -1188,7 +1216,7 @@
    "color": "#c3f584",
    "note": "Terraform modules with OIDC, checkov and tflint in CI. 17 commits.",
    "ci": {
-    "state": "fail"
+    "state": "none"
    }
   },
   {
@@ -1232,5 +1260,5 @@
    }
   }
  ],
- "snapshot": "31 Dec 2026, 10:57 UTC, from git history and GitHub Actions"
+ "snapshot": "1 Jan 2027, 17:26 UTC, from git history and GitHub Actions"
 }
