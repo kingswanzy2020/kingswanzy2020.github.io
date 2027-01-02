@@ -480,6 +480,11 @@
      "pass"
     ],
     [
+     "gitops: drill-bad-release",
+     "open",
+     "running"
+    ],
+    [
      "eks-check-retry",
      "merged"
     ],
@@ -553,6 +558,13 @@
     "summary": "Passing on main",
     "runs": [
      [
+      "gitops ci #74",
+      "drill-bad-release",
+      "running",
+      "2 Jan",
+      "https://github.com/kingswanzy2020/ticketdrop-gitops/actions/runs/53259039321"
+     ],
+     [
       "ci #200",
       "main",
       "pass",
@@ -572,13 +584,6 @@
       "pass",
       "1 Jan",
       "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53157504524"
-     ],
-     [
-      "release #56",
-      "main",
-      "pass",
-      "1 Jan",
-      "https://github.com/kingswanzy2020/ticketdrop/actions/runs/53156958295"
      ],
      [
       "gitops ci #67",
@@ -1260,5 +1265,5 @@
    }
   }
  ],
- "snapshot": "1 Jan 2027, 17:26 UTC, from git history and GitHub Actions"
+ "snapshot": "2 Jan 2027, 06:19 UTC, from git history and GitHub Actions"
 }
